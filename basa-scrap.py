@@ -12,15 +12,18 @@ import pypdf
 BASE_URL = "https://www.bancobasa.com.py"
 START_URL = f"{BASE_URL}/promociones-personas"
 CSV_FILENAME = "basa_promotions_raw_preview.csv"
-MAX_FILES = 5       # Adjust or increase this limit as needed
 REQUEST_DELAY = 2.0  # Politeness delay between PDF downloads
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    )
 }
 
 def extract_pdf_snippet(pdf_bytes, max_chars=500):
-    """Extracts raw text from the PDF and returns the first N characters as a clean snippet."""
+    """Extracts raw text from the PDF and returns a clean snippet."""
     try:
         pdf_file = io.BytesIO(pdf_bytes)
         reader = pypdf.PdfReader(pdf_file)
@@ -30,17 +33,16 @@ def extract_pdf_snippet(pdf_bytes, max_chars=500):
             page_text = page.extract_text()
             if page_text:
                 full_text += page_text + " "
-            # Stop early if we already have plenty of text to save memory/time
+            # Stop early if we already have plenty of text to save memory
             if len(full_text) >= max_chars * 2:
                 break
                 
-        # Clean up text formatting: replace multiple spaces, tabs, and newlines with a single space
+        # Clean up text formatting: replace whitespace with a single space
         cleaned_text = re.sub(r'\s+', ' ', full_text).strip()
         
         if not cleaned_text:
             return "[Empty text layer - This might be a scanned image PDF]"
             
-        # Return the requested slice
         return cleaned_text[:max_chars]
 
     except Exception as e:
@@ -71,17 +73,21 @@ def main():
             if name_div:
                 promo_name = name_div.get_text(strip=True)
             else:
-                # Fallback to structural sibling elements or the file name if div container is missing
+                # Fallback to structural sibling elements if container is missing
                 parent_container = link.find_parent()
-                name_div_fallback = parent_container.find('div', class_='promo-name') if parent_container else None
+                name_div_fallback = (
+                    parent_container.find('div', class_='promo-name') 
+                    if parent_container else None
+                )
                 if name_div_fallback:
                     promo_name = name_div_fallback.get_text(strip=True)
                 else:
-                    promo_name = os.path.splitext(os.path.basename(unquote(href)))[0]
+                    base_name = os.path.basename(unquote(href))
+                    promo_name = os.path.splitext(base_name)[0]
 
             full_pdf_url = urljoin(BASE_URL, href)
             
-            # Avoid duplicating cards if they show up multiple times in the HTML tree
+            # Avoid duplicating cards if they show up multiple times
             if not any(item['pdf_url'] == full_pdf_url for item in pdf_promotions):
                 pdf_promotions.append({
                     'name': promo_name,
@@ -89,23 +95,36 @@ def main():
                 })
 
     total_found = len(pdf_promotions)
-    print(f"[*] Successfully identified {total_found} total unique promo links.")
+    print(
+        f"[*] Successfully identified {total_found} "
+        f"total unique promo links."
+    )
     
-    # Apply execution slice limit
-    active_queue = pdf_promotions[:MAX_FILES]
-    print(f"[*] Limit configuration active: Processing the first {len(active_queue)} targets.\n")
+    # MODIFICACIÓN: Se procesa la lista completa sin límites de rebanado
+    active_queue = pdf_promotions
+    print(
+        f"[*] Unlimited run active: Processing all "
+        f"{len(active_queue)} discovered targets.\n"
+    )
     
     output_rows = []
 
     for index, promo in enumerate(active_queue, start=1):
-        print(f"[{index}/{len(active_queue)}] Downloading & extracting text: {promo['name']}")
+        print(
+            f"[{index}/{len(active_queue)}] Downloading & "
+            f"extracting text: {promo['name']}"
+        )
         
         try:
-            pdf_response = requests.get(promo['pdf_url'], headers=HEADERS, timeout=20)
+            pdf_response = requests.get(
+                promo['pdf_url'], headers=HEADERS, timeout=20
+            )
             pdf_response.raise_for_status()
             
             # Get the raw text snapshot block safely
-            text_snippet = extract_pdf_snippet(pdf_response.content, max_chars=500)
+            text_snippet = extract_pdf_snippet(
+                pdf_response.content, max_chars=500
+            )
             
         except Exception as e:
             print(f"   [-] Download error: {e}")
@@ -123,10 +142,19 @@ def main():
 
     # Output to clean simplified spreadsheet
     if output_rows:
-        print(f"\n[*] Exporting flat dataset array to: {CSV_FILENAME}")
-        fields = ["Promo Name", "PDF URL", "Text Snippet (First 500 Chars)"]
+        print(
+            f"\n[*] Exporting flat dataset array to: "
+            f"{CSV_FILENAME}"
+        )
+        fields = [
+            "Promo Name", 
+            "PDF URL", 
+            "Text Snippet (First 500 Chars)"
+        ]
         
-        with open(CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig') as output_file:
+        with open(
+            CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig'
+        ) as output_file:
             writer = csv.DictWriter(output_file, fieldnames=fields)
             writer.writeheader()
             writer.writerows(output_rows)
