@@ -13,7 +13,7 @@ INSTITUTION_NAME = "Ueno Bank"
 START_URL = "https://www.ueno.com.py/alianzas-ueno/"
 CSV_FILENAME = "ueno_promotions_clean.csv"
 
-REQUEST_DELAY = 4.0  # Polite interval to avoid server rate-limiting
+REQUEST_DELAY = 5.0  # Polite interval to avoid server rate-limiting
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "

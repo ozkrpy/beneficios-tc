@@ -3,16 +3,22 @@ import io
 import re
 import csv
 import time
+import logging
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, unquote
 import pypdf
+from datetime import datetime
+
+# Silence pypdf console warnings so they don't trip the orchestrator
+logging.getLogger("pypdf").setLevel(logging.ERROR) 
 
 # Configuration
 BASE_URL = "https://www.bancobasa.com.py"
 START_URL = f"{BASE_URL}/promociones-personas"
-CSV_FILENAME = "basa_promotions_raw_preview.csv"
-REQUEST_DELAY = 2.0  # Politeness delay between PDF downloads
+CSV_FILENAME = "csv-basa_promociones.csv"
+REQUEST_DELAY = 5.0  # Politeness delay between PDF downloads
+INSTITUTION_NAME = "Banco Basa"
 
 HEADERS = {
     "User-Agent": (
@@ -26,7 +32,8 @@ def extract_pdf_snippet(pdf_bytes, max_chars=500):
     """Extracts raw text from the PDF and returns a clean snippet."""
     try:
         pdf_file = io.BytesIO(pdf_bytes)
-        reader = pypdf.PdfReader(pdf_file)
+        # Added strict=False to handle malformed bank PDFs gracefully
+        reader = pypdf.PdfReader(pdf_file, strict=False)
         
         full_text = ""
         for page in reader.pages:
@@ -100,7 +107,6 @@ def main():
         f"total unique promo links."
     )
     
-    # MODIFICACIÓN: Se procesa la lista completa sin límites de rebanado
     active_queue = pdf_promotions
     print(
         f"[*] Unlimited run active: Processing all "
@@ -108,6 +114,10 @@ def main():
     )
     
     output_rows = []
+    
+    # Initialize a persistent session to look more like a real browser
+    session = requests.Session()
+    session.headers.update(HEADERS)
 
     for index, promo in enumerate(active_queue, start=1):
         print(
@@ -115,25 +125,49 @@ def main():
             f"extracting text: {promo['name']}"
         )
         
-        try:
-            pdf_response = requests.get(
-                promo['pdf_url'], headers=HEADERS, timeout=20
-            )
-            pdf_response.raise_for_status()
-            
-            # Get the raw text snapshot block safely
-            text_snippet = extract_pdf_snippet(
-                pdf_response.content, max_chars=500
-            )
-            
-        except Exception as e:
-            print(f"   [-] Download error: {e}")
-            text_snippet = f"[Network / Download Error: {str(e)}]"
+        text_snippet = ""
+        max_retries = 3
         
+        for attempt in range(max_retries):
+            try:
+                # Use session.get instead of requests.get
+                pdf_response = session.get(
+                    promo['pdf_url'], timeout=20
+                )
+                pdf_response.raise_for_status()
+                
+                content_type = pdf_response.headers.get('Content-Type', '').lower()
+                
+                if 'application/pdf' not in content_type:
+                    text_snippet = f"[Skipped: URL returned {content_type} instead of a PDF]"
+                else:
+                    # Get the raw text snapshot block safely
+                    text_snippet = extract_pdf_snippet(
+                        pdf_response.content, max_chars=500
+                    )
+                
+                break # Success! Break out of the retry loop.
+                
+            except requests.exceptions.ConnectionError:
+                print(f"   [-] Connection dropped. Retrying ({attempt + 1}/{max_retries}) in 10s...")
+                time.sleep(10) # Wait 10 seconds before knocking on the door again
+                if attempt == max_retries - 1:
+                    text_snippet = "[Network Error: Connection forcibly closed by host after retries]"
+                    
+            except Exception as e:
+                print(f"   [-] Download error: {e}")
+                text_snippet = f"[Download Error: {str(e)}]"
+                break # Break on other non-connection errors
+        
+        current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         output_rows.append({
+            "Institution": INSTITUTION_NAME,
+            "Major Section": "Promociones Personas",
             "Promo Name": promo['name'],
             "PDF URL": promo['pdf_url'],
-            "Text Snippet (First 500 Chars)": text_snippet
+            "Text Snippet (First 500 Chars)": text_snippet,
+            "Scraped Date": current_date
         })
         
         # Rate-limiting cushion
@@ -147,9 +181,12 @@ def main():
             f"{CSV_FILENAME}"
         )
         fields = [
+            "Institution", 
+            "Major Section", 
             "Promo Name", 
             "PDF URL", 
-            "Text Snippet (First 500 Chars)"
+            "Text Snippet (First 500 Chars)",
+            "Scraped Date"
         ]
         
         with open(

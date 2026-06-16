@@ -7,13 +7,15 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, unquote
 import pypdf
+from datetime import datetime
 
 # Configuration
 BASE_URL = "https://www.universitaria.coop"
 START_URL = f"{BASE_URL}/promociones"
-CSV_FILENAME = "coop_universitaria_clean_promos.csv"
+CSV_FILENAME = "csv-cooperativa_universitaria_promociones.csv"
+INSTITUTION_NAME = "Cooperativa Universitaria"
 
-REQUEST_DELAY = 2.0  # Politeness interval
+REQUEST_DELAY = 5.0  # Politeness interval
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
@@ -150,18 +152,29 @@ def main():
                 snippet = extract_pdf_snippet(pdf_res.content, max_chars=1000)
             except Exception as e:
                 snippet = f"[Network error reading file: {e}]"
-                
+
+            current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
             output_rows.append({
+                "Institution": INSTITUTION_NAME,
                 "Major Section": cat['name'],
                 "Business Name": business_name,
                 "PDF URL": pdf_url,
-                "Text Snippet (First 1000 Chars)": snippet
+                "Text Snippet (First 1000 Chars)": snippet,
+                "Scraped Date": current_date
             })
 
     # Export unique database records to CSV file
     if output_rows:
         print(f"\n[*] Exporting aligned data to: {CSV_FILENAME}")
-        fields = ["Major Section", "Business Name", "PDF URL", "Text Snippet (First 1000 Chars)"]
+        fields = [
+            "Institution", 
+            "Major Section", 
+            "Business Name", 
+            "PDF URL", 
+            "Text Snippet (First 1000 Chars)",
+            "Scraped Date"
+        ]
         with open(CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig') as f:
             writer = csv.DictWriter(f, fieldnames=fields)
             writer.writeheader()

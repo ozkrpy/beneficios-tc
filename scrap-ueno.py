@@ -8,12 +8,13 @@ from bs4 import BeautifulSoup
 from urllib.parse import urljoin, unquote, urlparse
 from datetime import datetime
 import pypdf
+from datetime import datetime
 
 # Configuration
 INSTITUTION_NAME = "Ueno Bank"
 START_URL = "https://www.ueno.com.py/alianzas-ueno/"
 BASE_URL = "https://www.ueno.com.py"
-CSV_FILENAME = "ueno_promotions_clean.csv"
+CSV_FILENAME = "csv-ueno_promociones.csv"
 
 REQUEST_DELAY = 5.0  # Polite interval to avoid server rate-limiting
 HEADERS = {
@@ -284,12 +285,15 @@ def main():
         business_name = clean_name_from_url(target_url)
         snippet = process_target_url(target_url)
         
+        current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         output_rows.append({
             "Institution": INSTITUTION_NAME,
             "Major Section": "Alianzas ueno",
             "Business Name": business_name,
             "PDF URL": target_url,
-            "Text Snippet (First 1000 Chars)": snippet
+            "Text Snippet (First 1000 Chars)": snippet,
+            "Scraped Date": current_date
         })
         time.sleep(REQUEST_DELAY)
 
@@ -298,13 +302,16 @@ def main():
         print(f"[P2] Processing [{idx}/{len(pipeline_2_urls)}]: {target_url}")
         business_name = clean_name_from_url(target_url)
         snippet = process_target_url(target_url)
-        
+
+        current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         output_rows.append({
             "Institution": INSTITUTION_NAME,
             "Major Section": f"Beneficios BYC ({target_month_path.strip('/')})",
             "Business Name": business_name,
             "PDF URL": target_url,
-            "Text Snippet (First 1000 Chars)": snippet
+            "Text Snippet (First 1000 Chars)": snippet,
+            "Scraped Date": current_date
         })
         time.sleep(REQUEST_DELAY)
 
@@ -314,8 +321,12 @@ def main():
     if output_rows:
         print(f"\n[*] Exporting data matrix to storage: {CSV_FILENAME}")
         fields = [
-            "Institution", "Major Section", "Business Name",
-            "PDF URL", "Text Snippet (First 1000 Chars)"
+            "Institution", 
+            "Major Section", 
+            "Business Name", 
+            "PDF URL", 
+            "Text Snippet (First 1000 Chars)",
+            "Scraped Date"
         ]
         with open(CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig') as f:
             writer = csv.DictWriter(f, fieldnames=fields)

@@ -3,6 +3,7 @@ import re
 import csv
 import time
 import requests
+from datetime import datetime
 
 # =============================================================================
 # CONFIGURACIÓN OPTIMIZADA (Una sola petición global al catálogo)
@@ -15,8 +16,8 @@ API_COMERCIOS_URL = (
     "https://www.bancontinental.com.py/api/comercios?_limit=-1"
 )
 
-CSV_FILENAME = "continental_promotions_clean.csv"
-REQUEST_DELAY = 0.1  # Prácticamente inmediato ya que no requiere sub-páginas
+CSV_FILENAME = "csv-continental_promociones.csv"
+REQUEST_DELAY = 5.0  # Prácticamente inmediato ya que no requiere sub-páginas
 
 HEADERS = {
     "User-Agent": (
@@ -126,12 +127,15 @@ def main():
             f"-> Category: {category_name}"
         )
 
+        current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         output_rows.append({
             "Institution": INSTITUTION_NAME,
             "Major Section": category_name,
             "Business Name": business_name,
             "PDF URL": reference_url,
-            "Text Snippet (First 1000 Chars)": snippet
+            "Text Snippet (First 1000 Chars)": snippet,
+            "Scraped Date": current_date
         })
 
     # -------------------------------------------------------------------------
@@ -147,7 +151,8 @@ def main():
             "Major Section", 
             "Business Name", 
             "PDF URL", 
-            "Text Snippet (First 1000 Chars)"
+            "Text Snippet (First 1000 Chars)",
+            "Scraped Date"
         ]
         
         with open(
