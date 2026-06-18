@@ -2,6 +2,7 @@ import csv
 import re
 import os
 import glob
+import html
 from datetime import datetime
 
 # Configuration
@@ -88,6 +89,12 @@ def main():
                     # Look for the snippet column regardless of exact length specified in the header
                     snippet_col = next((col for col in row.keys() if col and "Snippet" in col), None)
                     snippet = row.get(snippet_col, "") if snippet_col else ""
+                    
+                    # ---> ADD THESE TWO LINES HERE <---
+                    # This neutralizes any rogue <s> or <strike> tags from the OCR
+                    business_name = html.escape(business_name)
+                    snippet = html.escape(snippet)
+                    # ----------------------------------
                     
                     scrape_date = row.get("Scraped Date", row.get("Retrieval Date", "Date Unknown")).strip()
                     

@@ -1,0 +1,739 @@
+[*] Starting optimized pipeline for: Banco Continental
+[*] Fetching master catalogue from API: https://www.bancontinental.com.py/api/comercios?_limit=-1
+[✓] Successfully downloaded 731 total objects.
+[*] Processing elements and resolving relational attributes...
+
+    [1] Mapping Entity: Microsonic  -> Category: Salud
+    [2] Mapping Entity: Innovando -> Category: Mueblerías
+    [3] Mapping Entity: Grupo Sauce - electrodomésticos -> Category: Hogar
+    [4] Mapping Entity: Spinelli S.R.L -> Category: Hogar
+    [5] Mapping Entity: La Electrotienda -> Category: Tiendas
+    [6] Mapping Entity: Centric -> Category: Préstamos para viviendas
+    [7] Mapping Entity: Super Favesa - Miércoles de Supermercado -> Category: Supermercados
+    [8] Mapping Entity: Vitalmed -> Category: Farmacias y Perfumerías
+    [9] Mapping Entity: Casa Miró -> Category: Tiendas
+    [10] Mapping Entity: Venus's Calzados -> Category: Tiendas
+    [11] Mapping Entity: Phone Shop -> Category: Electrónica
+    [12] Mapping Entity: Prosport -> Category: Tiendas
+    [13] Mapping Entity: Motorplaza -> Category: Vehículos
+    [14] Mapping Entity: Hierropar -> Category: Construcción
+    [15] Mapping Entity: Vans -> Category: Tiendas
+    [16] Mapping Entity: Teko Park -> Category: Promociones especiales
+    [17] Mapping Entity: Perfecta Automotores -> Category: Vehículos
+    [18] Mapping Entity: Supermercado Grefran - Miércoles de Supe -> Category: Supermercados
+    [19] Mapping Entity: Maxi Hipermercado - Miércoles de Superme -> Category: Supermercados
+    [20] Mapping Entity: Modas Stella -> Category: Tiendas
+    [21] Mapping Entity: Vera e Hijos -> Category: Hogar
+    [22] Mapping Entity: Marimex Hotel y Restaurant -> Category: Gastronomía
+    [23] Mapping Entity: Samsung House -> Category: Electrónica
+    [24] Mapping Entity: Kimi  -> Category: Tiendas
+    [25] Mapping Entity: RM & Asociados - S.A -> Category: Estudio Jurídico
+    [26] Mapping Entity: Shopping City -> Category: Electrónica
+    [27] Mapping Entity: Puma Flota -> Category: Puma Flota
+    [28] Mapping Entity: Importadora Avenida -> Category: Vehículos
+    [29] Mapping Entity: Nike -> Category: Tiendas
+    [30] Mapping Entity: Iphone Service -> Category: Tiendas
+    [31] Mapping Entity: Creditop -> Category: Electrónica
+    [32] Mapping Entity: James -> Category: Electrónica
+    [33] Mapping Entity: Nike - Privilege -> Category: Privilege
+    [34] Mapping Entity: Joy Calzados -> Category: Tiendas
+    [35] Mapping Entity: AG - Multiventas -> Category: Electrónica
+    [36] Mapping Entity: Hydro Clean  -> Category: Hogar
+    [37] Mapping Entity: Audiopar -> Category: Electrónica
+    [38] Mapping Entity: Mac Store -> Category: Electrónica
+    [39] Mapping Entity: Vans - Privilege -> Category: Privilege
+    [40] Mapping Entity: Bazar Emanuel -> Category: Hogar
+    [41] Mapping Entity: Tiempo de Mascota -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [42] Mapping Entity: Grill West -> Category: Hogar
+    [43] Mapping Entity: Restaurantes -> Category: Gastronomía
+    [44] Mapping Entity: Mi Dulce Bebé -> Category: Tiendas
+    [45] Mapping Entity: Pronto - Miércoles de Supermercados -> Category: Supermercados
+    [46] Mapping Entity: Choice -> Category: Electrónica
+    [47] Mapping Entity: 360 Sneaker Store - Privilege -> Category: Privilege
+    [48] Mapping Entity: Privilege - Restaurantes -> Category: Privilege
+    [49] Mapping Entity: LanderFit -> Category: Tiendas
+    [50] Mapping Entity: Framafix -> Category: Hogar
+    [51] Mapping Entity: Paats&Paats -> Category: Tiendas
+    [52] Mapping Entity: Visuar -> Category: Electrónica
+    [53] Mapping Entity: Top Tenis -> Category: Tiendas
+    [54] Mapping Entity: Sueñolar -> Category: Hogar
+    [55] Mapping Entity: Farmavip  -> Category: Farmacias y Perfumerías
+    [56] Mapping Entity: Farma Lorena -> Category: Farmacias y Perfumerías
+    [57] Mapping Entity: FB Electrónicos -> Category: Electrónica
+    [58] Mapping Entity: Rovus Tapizado -> Category: Hogar
+    [59] Mapping Entity: LanderFit -> Category: Tiendas
+    [60] Mapping Entity: Ferrari Autocentro -> Category: Vehículos
+    [61] Mapping Entity: Casa Vera -> Category: Tiendas
+    [62] Mapping Entity: SAX -> Category: Tiendas
+    [63] Mapping Entity: Aries  -> Category: Salud
+    [64] Mapping Entity: AL Store -> Category: Tiendas
+    [65] Mapping Entity: Mundo Informático  -> Category: Electrónica
+    [66] Mapping Entity: Ipale -> Category: Construcción
+    [67] Mapping Entity: GA Iluminación & Casa (GAILUM PARAGUAY) -> Category: Hogar
+    [68] Mapping Entity: Adidas -> Category: Tiendas
+    [69] Mapping Entity: San Cayetano Comercial - Miércoles de Su -> Category: Supermercados
+    [70] Mapping Entity: Electrocenter (Aquino e Hijos S.A) -> Category: Hogar
+    [71] Mapping Entity: Ultra Estaciones de Servicio -> Category: Estaciones de Servicios
+    [72] Mapping Entity: Ferbotec -> Category: Electrónica
+    [73] Mapping Entity: Espacio PLP -> Category: Tiendas
+    [74] Mapping Entity: Chacomer S.A.E -> Category: Vehículos
+    [75] Mapping Entity: De Marie -> Category: Privilege
+    [76] Mapping Entity: San Pablo Truck Center -> Category: Vehículos
+    [77] Mapping Entity: Euroimport  -> Category: Vehículos
+    [78] Mapping Entity: Rookie - Privilege -> Category: Privilege
+    [79] Mapping Entity: Clinica Montecito  -> Category: Salud
+    [80] Mapping Entity: Fiori Florería -> Category: Tiendas
+    [81] Mapping Entity: Tiari -> Category: Tiendas
+    [82] Mapping Entity: Eneache -> Category: Tiendas
+    [83] Mapping Entity: Muebles Schmitz -> Category: Hogar
+    [84] Mapping Entity: Deysi Boutique -> Category: Tiendas
+    [85] Mapping Entity: De Marie -> Category: Tiendas
+    [86] Mapping Entity: Zep Import -> Category: Electrónica
+    [87] Mapping Entity: Supermercado Campo 9 - Miércoles de Supe -> Category: Supermercados
+    [88] Mapping Entity: Masquelier -> Category: Salud
+    [89] Mapping Entity: Liberato -> Category: Tiendas
+    [90] Mapping Entity: Supermercado Salemma - Miércoles de supe -> Category: Supermercados
+    [91] Mapping Entity: Tonina -> Category: Vehículos
+    [92] Mapping Entity: Las Hortensias - Cine -> Category: Promociones especiales
+    [93] Mapping Entity: Asociación Paraguaya de Caza y Pesca -> Category: Caza y Pesca
+    [94] Mapping Entity: Meta Kids -> Category: Tiendas
+    [95] Mapping Entity: Meta Sports - Privilege -> Category: Privilege
+    [96] Mapping Entity: Farma San Juan  -> Category: Farmacias y Perfumerías
+    [97] Mapping Entity: Electromax -> Category: Electrónica
+    [98] Mapping Entity: ZR Distribuidora -> Category: Hogar
+    [99] Mapping Entity: La Coqueta  -> Category: Tiendas
+    [100] Mapping Entity: Ford - Tape Ruvicha -> Category: Vehículos
+    [101] Mapping Entity: Tecnostore -> Category: Electrónica
+    [102] Mapping Entity: Dark Tech -> Category: Electrónica
+    [103] Mapping Entity: Supermercado Cardoso - Miércoles de supe -> Category: Supermercados
+    [104] Mapping Entity: Supermercado Colonias Unidas - Miércoles -> Category: Supermercados
+    [105] Mapping Entity: Spinelli S.A -> Category: Hogar
+    [106] Mapping Entity: Clínica Odontoestética -> Category: Salud
+    [107] Mapping Entity: Clínica San Andres -> Category: Salud
+    [108] Mapping Entity: Centauri Smart House -> Category: Electrónica
+    [109] Mapping Entity: Óptica Mylan - WR Import -> Category: Salud
+    [110] Mapping Entity: Meta Kids - Privilege -> Category: Privilege
+    [111] Mapping Entity: Top Tenis - Privilege -> Category: Privilege
+    [112] Mapping Entity: Supermercado Herrero - Miércoles de Supe -> Category: Supermercados
+    [113] Mapping Entity: Villa Morra Garden House -> Category: Hogar
+    [114] Mapping Entity: Meta Sports -> Category: Tiendas
+    [115] Mapping Entity: Shopping Glass - Butterfly -> Category: Construcción
+    [116] Mapping Entity: Ogara Construcciones -> Category: Construcción
+    [117] Mapping Entity: Bristol -> Category: Hogar
+    [118] Mapping Entity: Adelanto en efectivo  -> Category: Promociones especiales
+    [119] Mapping Entity: Juguetería Me Encanta -> Category: Tiendas
+    [120] Mapping Entity: Supermercado Colón - Miércoles de Superm -> Category: Supermercados
+    [121] Mapping Entity: Bomo -> Category: Peluquerías y Spas
+    [122] Mapping Entity: Electro Paraná -> Category: Construcción
+    [123] Mapping Entity: Box Sport -> Category: Tiendas
+    [124] Mapping Entity: Farmacia Ultrapharma -> Category: Farmacias y Perfumerías
+    [125] Mapping Entity: Nutritiva Store - Miércoles de Supermerc -> Category: Supermercados
+    [126] Mapping Entity: Tienda Adlin -> Category: Tiendas
+    [127] Mapping Entity: Mirno -> Category: Tiendas
+    [128] Mapping Entity: Hotel Casa Blanca -> Category: Hoteles
+    [129] Mapping Entity: Ted Accesorios -> Category: Tiendas
+    [130] Mapping Entity: Sabores del Pacífico -> Category: Gastronomía
+    [131] Mapping Entity: Petrobras - Privilege -> Category: Estaciones de Servicios
+    [132] Mapping Entity: Brebaje Bar Parrilla - Privilege -> Category: Privilege
+    [133] Mapping Entity: Noelia Boutique -> Category: Tiendas
+    [134] Mapping Entity: Agencias de Viaje y Compañías Aéreas -> Category: Agencias de Viaje y Compañías Aéreas
+    [135] Mapping Entity: Unamo -> Category: Hogar
+    [136] Mapping Entity: Amilcar -> Category: Gastronomía
+    [137] Mapping Entity: Supermercado Boqueron - Miércoles de Sup -> Category: Supermercados
+    [138] Mapping Entity: Ferretería Tottal -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [139] Mapping Entity: Damper Repuestos -> Category: Vehículos
+    [140] Mapping Entity: San Rafael Hogar -> Category: Hogar
+    [141] Mapping Entity: Neumar -> Category: Vehículos
+    [142] Mapping Entity: Clínica Victoria  -> Category: Salud
+    [143] Mapping Entity: Outdoors - Privilege -> Category: Privilege
+    [144] Mapping Entity: Novedades Cristian  -> Category: Hogar
+    [145] Mapping Entity: Real - Miércoles de Supermercados -> Category: Supermercados
+    [146] Mapping Entity: Bodega Wayuka -> Category: Tiendas
+    [147] Mapping Entity: Outdoors -> Category: Tiendas
+    [148] Mapping Entity: Asatur Paraguay -> Category: Agencias de Viaje y Compañías Aéreas
+    [149] Mapping Entity: FarmaInternacional - Grupo Guide -> Category: Farmacias y Perfumerías
+    [150] Mapping Entity: Supermercado Ka'i - Miércoles de Superme -> Category: Supermercados
+    [151] Mapping Entity: 1811 Salon -> Category: Peluquerías y Spas
+    [152] Mapping Entity: Huguito Ferretería -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [153] Mapping Entity: Todo huerta -> Category: Alianzas Continental
+    [154] Mapping Entity: Farmavida -> Category: Farmacias y Perfumerías
+    [155] Mapping Entity: InterMed - Grupo Guide -> Category: Salud
+    [156] Mapping Entity: Modas Espinola -> Category: Tiendas
+    [157] Mapping Entity: Classic Motos -> Category: Vehículos
+    [158] Mapping Entity: Sanatorio Internacional - Grupo Guide -> Category: Salud
+    [159] Mapping Entity: La Casa VRO -> Category: Tiendas
+    [160] Mapping Entity: UNISAL Universidad San Lorenzo -> Category: Promociones especiales
+    [161] Mapping Entity: Crocs - Privilege -> Category: Privilege
+    [162] Mapping Entity: Casa Americana -> Category: Tiendas
+    [163] Mapping Entity: Equipa S.R.L -> Category: Construcción
+    [164] Mapping Entity: Elefante Negro -> Category: Tiendas
+    [165] Mapping Entity: CellShop -> Category: Tiendas
+    [166] Mapping Entity: Gaete - Tienda Deportiva -> Category: Tiendas
+    [167] Mapping Entity: Centro Auditivo -> Category: Salud
+    [168] Mapping Entity: Comercial El Lorito -> Category: Tiendas
+    [169] Mapping Entity: Tienda Audacia  -> Category: Tiendas
+    [170] Mapping Entity: Penina - Galan  -> Category: Tiendas
+    [171] Mapping Entity: Bodega Boutique - Privilege -> Category: Privilege
+    [172] Mapping Entity: Marijoa Tejidos -> Category: Tiendas
+    [173] Mapping Entity: Prime Shop -> Category: Tiendas
+    [174] Mapping Entity: Bautec -> Category: Construcción
+    [175] Mapping Entity: DT Básquet -> Category: Deportes
+    [176] Mapping Entity: Consolid Travel -> Category: Agencias de Viaje y Compañías Aéreas
+    [177] Mapping Entity: Premium Colchones (Ortega Vigilancia) -> Category: Hogar
+    [178] Mapping Entity: Alborada Super Store -> Category: Tiendas
+    [179] Mapping Entity: Supermercado Coop . Yguazu - Miércoles d -> Category: Supermercados
+    [180] Mapping Entity: Lucky Import  -> Category: Tiendas
+    [181] Mapping Entity: Movil.com -> Category: Electrónica
+    [182] Mapping Entity: Dra. Marianne Insua - El Centro S.A -> Category: Salud
+    [183] Mapping Entity: Tienda Multimarcas -> Category: Tiendas
+    [184] Mapping Entity: Nueva Americana -> Category: Tiendas
+    [185] Mapping Entity: Le Parfum -> Category: Tiendas
+    [186] Mapping Entity: Mueblería Paraíso -> Category: Mueblerías
+    [187] Mapping Entity: Farmatotal -> Category: Farmacias y Perfumerías
+    [188] Mapping Entity: Parana Electronicos -> Category: Electrónica
+    [189] Mapping Entity: Progresar Electrodomésticos -> Category: Hogar
+    [190] Mapping Entity: Supermercado MiniMax - Miércoles de Supe -> Category: Supermercados
+    [191] Mapping Entity: Konstruir - Kdos Import -> Category: Construcción
+    [192] Mapping Entity: Malou Mueblería -> Category: Mueblerías
+    [193] Mapping Entity: New Libano Electronics -> Category: Electrónica
+    [194] Mapping Entity: Petrosur -> Category: Estaciones de Servicios
+    [195] Mapping Entity: Coco Fit -> Category: Tiendas
+    [196] Mapping Entity: Nissei - Dia del padre -> Category: Promociones especiales
+    [197] Mapping Entity: Mercoeste -> Category: Construcción
+    [198] Mapping Entity: Casa Heri Calzados  -> Category: Tiendas
+    [199] Mapping Entity: Kyrios - Caaguazú -> Category: Tiendas
+    [200] Mapping Entity: Elizabeth Macoritto - Vestidos -> Category: Tiendas
+    [201] Mapping Entity: Cooperativa Unimed -> Category: Alianzas Continental
+    [202] Mapping Entity: Maxi Farma  -> Category: Farmacias y Perfumerías
+    [203] Mapping Entity: Ferropar -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [204] Mapping Entity: Camping 44 - Privilege -> Category: Privilege
+    [205] Mapping Entity: Contimarket - 25% -> Category: Contimarket
+    [206] Mapping Entity: Supermercado 7 de Agosto - Miércoles de  -> Category: Supermercados
+    [207] Mapping Entity: Sansei -> Category: Tiendas
+    [208] Mapping Entity: Kyrios - Encarnación -> Category: Tiendas
+    [209] Mapping Entity: Supermercado D y S - Miércoles de Superm -> Category: Supermercados
+    [210] Mapping Entity: Casa China -> Category: Tiendas
+    [211] Mapping Entity: A Y L Tienda -> Category: Tiendas
+    [212] Mapping Entity: Full Equipo -> Category: Vehículos
+    [213] Mapping Entity: Giorgio Redaelli -> Category: Tiendas
+    [214] Mapping Entity: Mansion Design -> Category: Mueblerías
+    [215] Mapping Entity: Beluga -> Category: Jugueterías
+    [216] Mapping Entity: Camping 44 -> Category: Caza y Pesca
+    [217] Mapping Entity: Óptima Gamón -> Category: Tiendas
+    [218] Mapping Entity: Margraf Dental Center -> Category: Salud
+    [219] Mapping Entity: Energy - Privilege -> Category: Privilege
+    [220] Mapping Entity: Energy -> Category: Estaciones de Servicios
+    [221] Mapping Entity: Alexa Tienda -> Category: Tiendas
+    [222] Mapping Entity: Total Farma  -> Category: Farmacias y Perfumerías
+    [223] Mapping Entity: Deport Center -> Category: Tiendas
+    [224] Mapping Entity: CPH Confort para el hogar -> Category: Tiendas
+    [225] Mapping Entity: Super Total - Miércoles de Supermercados -> Category: Supermercados
+    [226] Mapping Entity: New Arrow - Perfumería -> Category: Farmacias y Perfumerías
+    [227] Mapping Entity: 836 Cocina Internacional -> Category: Gastronomía
+    [228] Mapping Entity: Ferretería Oriental -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [229] Mapping Entity: Carsuplay -> Category: Vehículos
+    [230] Mapping Entity: Fitway -> Category: Tiendas
+    [231] Mapping Entity:  JS Multimarca -> Category: Tiendas
+    [232] Mapping Entity: FC Lab -> Category: Tiendas
+    [233] Mapping Entity: Supermercado Santo Domingo - Miércoles d -> Category: Supermercados
+    [234] Mapping Entity: Compu shop  -> Category: Electrónica
+    [235] Mapping Entity: Estilo Sport -> Category: Indumentaria
+    [236] Mapping Entity: Cheeky -> Category: Tiendas
+    [237] Mapping Entity: Balboa -> Category: Tiendas
+    [238] Mapping Entity: Supermercado El Cacique S.R.L - Miércole -> Category: Supermercados
+    [239] Mapping Entity: Enerbike -> Category: Tiendas
+    [240] Mapping Entity: Bricomas -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [241] Mapping Entity: AS Alta Performance -> Category: Peluquerías y Spas
+    [242] Mapping Entity: Violeta - Munditex  -> Category: Tiendas
+    [243] Mapping Entity: Nelore Estrellita -> Category: Gastronomía
+    [244] Mapping Entity: Puma Energy -> Category: Estaciones de Servicios
+    [245] Mapping Entity: Prontodog  (Vetspy) -> Category: Tiendas
+    [246] Mapping Entity:  Supermercado Schneider - "Miércoles de  -> Category: Supermercados
+    [247] Mapping Entity: Toyotoshi -> Category: Vehículos
+    [248] Mapping Entity: Supermercado Los Jardines - Miércoles de -> Category: Supermercados
+    [249] Mapping Entity: Koggi -> Category: Gastronomía
+    [250] Mapping Entity: Tiento Multimarcas -> Category: Tiendas
+    [251] Mapping Entity: Supermercado Emanuel - Miércoles de supe -> Category: Supermercados
+    [252] Mapping Entity: GM Centro S.A -> Category: Vehículos
+    [253] Mapping Entity: Bacon - Smash Burguer - Panceta - Pocket -> Category: Gastronomía
+    [254] Mapping Entity: Taller Juank -> Category: Vehículos
+    [255] Mapping Entity: Almarreina -> Category: Gastronomía
+    [256] Mapping Entity: AB Alejandro Benítez Calzados - Luque y  -> Category: Tiendas
+    [257] Mapping Entity: Progresar Corporation S.A. -> Category: Alianzas Continental
+    [258] Mapping Entity: Nelore Estrellita - Miércoles de Superme -> Category: Supermercados
+    [259] Mapping Entity: The Black Cow -> Category: Tiendas
+    [260] Mapping Entity: AutoShopping -> Category: Vehículos
+    [261] Mapping Entity: Sindec -> Category: Tiendas
+    [262] Mapping Entity: Plastienvase -> Category: Hogar
+    [263] Mapping Entity: Impacto -> Category: Hogar
+    [264] Mapping Entity: Anacapri -> Category: Tiendas
+    [265] Mapping Entity: María José -> Category: Tiendas
+    [266] Mapping Entity: Supermercado Everest - Miércoles de Supe -> Category: Supermercados
+    [267] Mapping Entity: Grupo Casa J. Gomez - Cubiertas -> Category: Vehículos
+    [268] Mapping Entity: Minishopp -> Category: Electrónica
+    [269] Mapping Entity: AGRO MA VENTAS  -> Category: Vehículos
+    [270] Mapping Entity: Casa de Campo -> Category: Tiendas
+    [271] Mapping Entity: Clinica Aurea -> Category: Salud
+    [272] Mapping Entity: Nissei -> Category: Electrónica
+    [273] Mapping Entity: Celio -> Category: Tiendas
+    [274] Mapping Entity: Coarco -> Category: Vehículos
+    [275] Mapping Entity: Petropar - Curuguaty  -> Category: Estaciones de Servicios
+    [276] Mapping Entity: Liana Hair Club -> Category: Peluquerías y Spas
+    [277] Mapping Entity: Libano Novias -> Category: Tiendas
+    [278] Mapping Entity: Clínica Blessed  -> Category: Salud
+    [279] Mapping Entity: Supermercado Gran Avenida -> Category: Supermercados
+    [280] Mapping Entity: LP Cosméticos -> Category: Tiendas
+    [281] Mapping Entity: Cecotec -> Category: Electrónica
+    [282] Mapping Entity: Barista Róga -> Category: Tiendas
+    [283] Mapping Entity: Mincar Servicio Automotriz -> Category: Vehículos
+    [284] Mapping Entity: ARC Electrodomésticos -> Category: Hogar
+    [285] Mapping Entity: Morel Hermanos - Miércoles de Supermerca -> Category: Supermercados
+    [286] Mapping Entity: Grupo Faustino -> Category: Vehículos
+    [287] Mapping Entity: Peluquerías y Spas -> Category: Peluquerías y Spas
+    [288] Mapping Entity: Contimarket.com -> Category: Contimarket
+    [289] Mapping Entity: Shop Center La Economía -> Category: Tiendas
+    [290] Mapping Entity: El Lector -> Category: Librería
+    [291] Mapping Entity: La Casa del Veterinario -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [292] Mapping Entity: Supermercado Irene - Miércoles de Superm -> Category: Supermercados
+    [293] Mapping Entity: HC Petersen -> Category: Construcción
+    [294] Mapping Entity: Grupo Laso - Minimarket -> Category: Supermercados
+    [295] Mapping Entity: Renova Padel -> Category: Deportes
+    [296] Mapping Entity: Pandolfo - Promo especial -> Category: Promociones especiales
+    [297] Mapping Entity: Jessica Valentina Boutique -> Category: Tiendas
+    [298] Mapping Entity: Arezzo -> Category: Tiendas
+    [299] Mapping Entity: Chacomer -> Category: Vehículos
+    [300] Mapping Entity: Fortis Mayorista -> Category: Supermercados
+    [301] Mapping Entity: Jennyfer -> Category: Tiendas
+    [302] Mapping Entity: Todo Plástico -> Category: Tiendas
+    [303] Mapping Entity: Hotel Los Olivos -> Category: Hoteles
+    [304] Mapping Entity: Birkenstock -> Category: Tiendas
+    [305] Mapping Entity: Casa Rufina -> Category: Promociones especiales
+    [306] Mapping Entity: Privilege - Peluquerías y Spa -> Category: Privilege
+    [307] Mapping Entity: CREA espacio para la familia  -> Category: Salud
+    [308] Mapping Entity: Cindy & Co. -> Category: Tiendas
+    [309] Mapping Entity: Yanine Coronel Odontología  -> Category: Salud
+    [310] Mapping Entity: Laboratorio San Juan -> Category: Salud
+    [311] Mapping Entity: Alto Concepto Trajes -> Category: Tiendas
+    [312] Mapping Entity: La Candelaria - Restaurant -> Category: Gastronomía
+    [313] Mapping Entity: Bodega Duff -> Category: Gastronomía
+    [314] Mapping Entity: AB Alejandro Benítez Calzados - Encarnac -> Category: Tiendas
+    [315] Mapping Entity: GH1S -> Category: Tiendas
+    [316] Mapping Entity: Marsal -> Category: Tiendas
+    [317] Mapping Entity: Kami Store -> Category: Tiendas
+    [318] Mapping Entity: Ferrizar -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [319] Mapping Entity: Tienda Padel -> Category: Deportes
+    [320] Mapping Entity: Microlider -> Category: Electrónica
+    [321] Mapping Entity: Librería Emanuel -> Category: Librería
+    [322] Mapping Entity: ML Multimarcas -> Category: Tiendas
+    [323] Mapping Entity: Relojeria Diamante -> Category: Joyería 
+    [324] Mapping Entity: Mega electrónicos - Importadora Americas -> Category: Electrónica
+    [325] Mapping Entity: Ñe'ẽ Porã Tecnologia y confort -> Category: Hogar
+    [326] Mapping Entity: Furla -> Category: Tiendas
+    [327] Mapping Entity: Avanza -> Category: Electrónica
+    [328] Mapping Entity: Versalles -> Category: Tiendas
+    [329] Mapping Entity: Ortobionic -> Category: Salud
+    [330] Mapping Entity: La Candelaria - Hotel -> Category: Hoteles
+    [331] Mapping Entity: Costa Colón -> Category: Gastronomía
+    [332] Mapping Entity: Buscapies -> Category: Tiendas
+    [333] Mapping Entity: NGO -> Category: Hogar
+    [334] Mapping Entity: Rondina -> Category: Tiendas
+    [335] Mapping Entity: Buckley -> Category: Tiendas
+    [336] Mapping Entity: Las Palmeras Race y Pelotón Ciclismo -> Category: Tiendas
+    [337] Mapping Entity: Hope -> Category: Tiendas
+    [338] Mapping Entity: Cordia Estudio Odontologico -> Category: Salud
+    [339] Mapping Entity: Neumáticos  -> Category: Vehículos
+    [340] Mapping Entity: Clinica Clio clínica -> Category: Salud
+    [341] Mapping Entity: Lacoste -> Category: Tiendas
+    [342] Mapping Entity: Guess -> Category: Tiendas
+    [343] Mapping Entity: Butterfly -> Category: Tiendas
+    [344] Mapping Entity: A Punto Market - Tienda del Asadero -> Category: Supermercados
+    [345] Mapping Entity: Love Moschino -> Category: Tiendas
+    [346] Mapping Entity: Facha Facha -> Category: Tiendas
+    [347] Mapping Entity: Pablito y Mirian Distribuidora -> Category: Hogar
+    [348] Mapping Entity: Carniceria Vera - Miércoles de Supermerc -> Category: Supermercados
+    [349] Mapping Entity: Puerto Liebig -> Category: Promociones especiales
+    [350] Mapping Entity: Max & co. -> Category: Tiendas
+    [351] Mapping Entity: Hotel Savoy -> Category: Hoteles
+    [352] Mapping Entity: Kuky Kids -> Category: Tiendas
+    [353] Mapping Entity: Lincoln -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [354] Mapping Entity: Uliko Store -> Category: Tiendas
+    [355] Mapping Entity: Farmacia Ivan  -> Category: Farmacias y Perfumerías
+    [356] Mapping Entity: Supermercado Jullito - Miércoles de Supe -> Category: Supermercados
+    [357] Mapping Entity: Supermercado Las Ellas  - Miércoles de s -> Category: Supermercados
+    [358] Mapping Entity: Box Mayorista -> Category: Supermercados
+    [359] Mapping Entity: San Cayetano - Centro de Compras -> Category: Tiendas
+    [360] Mapping Entity: San Bernardino Country Club -> Category: Clubes
+    [361] Mapping Entity: Rogavet -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [362] Mapping Entity: OVS Kids -> Category: Tiendas
+    [363] Mapping Entity: San Thiago Repuestos -> Category: Vehículos
+    [364] Mapping Entity: Óptica Valemar -> Category: Salud
+    [365] Mapping Entity: Acuario Comercial -> Category: Tiendas
+    [366] Mapping Entity: Pandora -> Category: Joyería 
+    [367] Mapping Entity: Paranatex -> Category: Tiendas
+    [368] Mapping Entity: Enercon - Estaciones de Servicio -> Category: Estaciones de Servicios
+    [369] Mapping Entity: Farmacia y Perfumería Liz -> Category: Farmacias y Perfumerías
+    [370] Mapping Entity: Savage Gym -> Category: Deportes
+    [371] Mapping Entity: Tiendas Pilar -> Category: Promociones especiales
+    [372] Mapping Entity: Real Costanera  Restaurante - Encarnació -> Category: Gastronomía
+    [373] Mapping Entity: Majestik -> Category: Peluquerías y Spas
+    [374] Mapping Entity: Alimentos Capri - Miércoles de Supermerc -> Category: Supermercados
+    [375] Mapping Entity: Iron Store -> Category: Tiendas
+    [376] Mapping Entity: United Colors of Benetton -> Category: Tiendas
+    [377] Mapping Entity: Loff Group -> Category: Tiendas
+    [378] Mapping Entity: Essen  -> Category: Tiendas
+    [379] Mapping Entity: Thomas Sabo -> Category: Tiendas
+    [380] Mapping Entity: Gilardini -> Category: Tiendas
+    [381] Mapping Entity: Dia del Padre - 2026 -> Category: Promociones especiales
+    [382] Mapping Entity: Moda for you -> Category: Tiendas
+    [383] Mapping Entity: Caofa -> Category: Salud
+    [384] Mapping Entity: Crocs -> Category: Tiendas
+    [385] Mapping Entity: Smile Clínica Integral -> Category: Salud
+    [386] Mapping Entity: HN - Petróleos -> Category: Estaciones de Servicios
+    [387] Mapping Entity: Cole Haan - Privilege -> Category: Privilege
+    [388] Mapping Entity: Lili Kids  -> Category: Jugueterías
+    [389] Mapping Entity: ALTA S.A -> Category: Alianzas Continental
+    [390] Mapping Entity: Physical Recovery -> Category: Salud
+    [391] Mapping Entity: Clínica Odontológica Santa Teresa -> Category: Salud
+    [392] Mapping Entity: New Balance -> Category: Tiendas
+    [393] Mapping Entity: Olier -> Category: Hogar
+    [394] Mapping Entity: Cole Haan -> Category: Tiendas
+    [395] Mapping Entity: Amandau - Encarnación -> Category: Gastronomía
+    [396] Mapping Entity: Arte & Company   -> Category: Hogar
+    [397] Mapping Entity: Clínica de la Belleza -> Category: Peluquerías y Spas
+    [398] Mapping Entity: ECOP -> Category: Estaciones de Servicios
+    [399] Mapping Entity: Tiendas Sallustro Multimarcas -> Category: Tiendas
+    [400] Mapping Entity: Molino Caaguazú - Miércoles de Supermerc -> Category: Supermercados
+    [401] Mapping Entity: Compasa -> Category: Estaciones de Servicios
+    [402] Mapping Entity: Unaghi Sushi Bar  -> Category: Gastronomía
+    [403] Mapping Entity: Supermercado Kaiza - Miércoles de superm -> Category: Supermercados
+    [404] Mapping Entity: Ferretería Mercantil -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [405] Mapping Entity: Pryca -> Category: Supermercados
+    [406] Mapping Entity: El Negro Suplementos - Privilege -> Category: Privilege
+    [407] Mapping Entity: El Mundo del Cotillón -> Category: Tiendas
+    [408] Mapping Entity: Emporio de la Construcción -> Category: Construcción
+    [409] Mapping Entity: Fashion Store -> Category: Tiendas
+    [410] Mapping Entity: Meyer Gini -> Category: Hogar
+    [411] Mapping Entity: Hotel de Colleville -> Category: Hoteles
+    [412] Mapping Entity: Dilara Boutique -> Category: Tiendas
+    [413] Mapping Entity: El Negro Suplementos -> Category: Tiendas
+    [414] Mapping Entity: Creativa - Informática & Papelería -> Category: Electrónica
+    [415] Mapping Entity: O Boticário -> Category: Tiendas
+    [416] Mapping Entity: Springfield -> Category: Tiendas
+    [417] Mapping Entity: Supermercado La Familia - Miércoles de S -> Category: Supermercados
+    [418] Mapping Entity: Copetrol  -> Category: Estaciones de Servicios
+    [419] Mapping Entity: Joseph - Coronel Oviedo -> Category: Peluquerías y Spas
+    [420] Mapping Entity: Biggie Farma -> Category: Farmacias y Perfumerías
+    [421] Mapping Entity: Flash Importados  -> Category: Tiendas
+    [422] Mapping Entity: Koala  -> Category: Promociones especiales
+    [423] Mapping Entity: Zilli Store -> Category: Tiendas
+    [424] Mapping Entity: Molino San Luis -> Category: Tiendas
+    [425] Mapping Entity: Napoles Store -> Category: Tiendas
+    [426] Mapping Entity: Sport Center -> Category: Tiendas
+    [427] Mapping Entity: Farmacia Ñeembucú -> Category: Farmacias y Perfumerías
+    [428] Mapping Entity: Renew clinic & spa -> Category: Peluquerías y Spas
+    [429] Mapping Entity: Tu Estilo Boutique -> Category: Tiendas
+    [430] Mapping Entity: Claudia Boutique -> Category: Tiendas
+    [431] Mapping Entity: Master Shop -> Category: Tiendas
+    [432] Mapping Entity: Casa Antola -> Category: Tiendas
+    [433] Mapping Entity: Petrobras  -> Category: Estaciones de Servicios
+    [434] Mapping Entity: Complejo Rotela -> Category: Deportes
+    [435] Mapping Entity: Shopping Lion  -> Category: Tiendas
+    [436] Mapping Entity: Casa Yasy - Miércoles de Supermercados -> Category: Supermercados
+    [437] Mapping Entity: Tessy Boutique -> Category: Tiendas
+    [438] Mapping Entity: Bernardino Hamburguesas -> Category: Gastronomía
+    [439] Mapping Entity: Supermercado La Moderna - Miércoles de S -> Category: Supermercados
+    [440] Mapping Entity: Farmaoliva -> Category: Farmacias y Perfumerías
+    [441] Mapping Entity: Refrinar -> Category: Hogar
+    [442] Mapping Entity: Tche Morena -> Category: Tiendas
+    [443] Mapping Entity: Electroluz -> Category: Hogar
+    [444] Mapping Entity: Soham -> Category: Peluquerías y Spas
+    [445] Mapping Entity: Vicente Scavone -> Category: Farmacias y Perfumerías
+    [446] Mapping Entity: Fecundart Neovitae -> Category: Salud
+    [447] Mapping Entity: ByG Muebles y Electrodomésticos -> Category: Hogar
+    [448] Mapping Entity: Soundpro equipamientos  -> Category: Vehículos
+    [449] Mapping Entity: Go Park -> Category: Promociones especiales
+    [450] Mapping Entity: Molas 1901 -> Category: Gastronomía
+    [451] Mapping Entity: Alternativa -> Category: Tiendas
+    [452] Mapping Entity: Casa Bakunovich -> Category: Tiendas
+    [453] Mapping Entity: Tienda San Blas -> Category: Tiendas
+    [454] Mapping Entity: Show S.A. -> Category: Hogar
+    [455] Mapping Entity: Inoga - Inmapol -> Category: Hogar
+    [456] Mapping Entity: Comercial Santo Domingo -> Category: Hogar
+    [457] Mapping Entity: Tamarindo Food Park -> Category: Gastronomía
+    [458] Mapping Entity: Farmacia Ypané -> Category: Farmacias y Perfumerías
+    [459] Mapping Entity: Premium Repuestos -> Category: Vehículos
+    [460] Mapping Entity: Lift-Par -> Category: Tiendas
+    [461] Mapping Entity: Farmacia La Trinidad -> Category: Farmacias y Perfumerías
+    [462] Mapping Entity: 360 Sneaker Store -> Category: Tiendas
+    [463] Mapping Entity: Hogar Feliz -> Category: Hogar
+    [464] Mapping Entity: Shopping China -> Category: Shoppings
+    [465] Mapping Entity: Grupo Laso - Estaciones de Servicio -> Category: Estaciones de Servicios
+    [466] Mapping Entity: UTCD  -> Category: Promociones especiales
+    [467] Mapping Entity: Drugstore - Asismed -> Category: Farmacias y Perfumerías
+    [468] Mapping Entity: Dudalina  -> Category: Tiendas
+    [469] Mapping Entity: Birkenstock - Privilege -> Category: Privilege
+    [470] Mapping Entity: CEI Calzados -> Category: Tiendas
+    [471] Mapping Entity: Laboratorios, clínicas y sanatorios del  -> Category: Salud
+    [472] Mapping Entity: Inverfin  -> Category: Hogar
+    [473] Mapping Entity: Proyec S.A.E -> Category: Construcción
+    [474] Mapping Entity: Baterias Parana  -> Category: Vehículos
+    [475] Mapping Entity: Nasser Cubiertas -> Category: Vehículos
+    [476] Mapping Entity: Naila Center (Hachen Hermanos) -> Category: Electrónica
+    [477] Mapping Entity: Parana Calzados  -> Category: Tiendas
+    [478] Mapping Entity: Atacado Connect -> Category: Tiendas
+    [479] Mapping Entity: Click Box -> Category: Tiendas
+    [480] Mapping Entity: Aaron Farma -> Category: Farmacias y Perfumerías
+    [481] Mapping Entity: Timberland -> Category: Tiendas
+    [482] Mapping Entity: San Cayetano Multimarcas -> Category: Tiendas
+    [483] Mapping Entity: Benditta Collection  -> Category: Tiendas
+    [484] Mapping Entity: Living Room -> Category: Mueblerías
+    [485] Mapping Entity: Happy Hour - Paraguay -> Category: Promociones especiales
+    [486] Mapping Entity: Casa Omnia -> Category: Tiendas
+    [487] Mapping Entity: Ramirez Company S.A. -> Category: Tiendas
+    [488] Mapping Entity: Timberland - Privilege -> Category: Privilege
+    [489] Mapping Entity: CDP Muebles -> Category: Mueblerías
+    [490] Mapping Entity: Supermercado Las Estrellas - Miércoles d -> Category: Supermercados
+    [491] Mapping Entity: Comercial Insaurralde - Miércoles de sup -> Category: Supermercados
+    [492] Mapping Entity: CAT -> Category: Tiendas
+    [493] Mapping Entity: El Juguetero -> Category: Tiendas
+    [494] Mapping Entity: Jepuru Car -> Category: Vehículos
+    [495] Mapping Entity: El Pedal -> Category: Vehículos
+    [496] Mapping Entity: Acuarela Churrasquería -> Category: Gastronomía
+    [497] Mapping Entity: Comercial Cerrito -> Category: Hogar
+    [498] Mapping Entity: Aceros Gallo -> Category: Construcción
+    [499] Mapping Entity: Albertina -> Category: Tiendas
+    [500] Mapping Entity: Jennifer Valdez Make Up & Hair -> Category: Peluquerías y Spas
+    [501] Mapping Entity: Delimarket - Miércoles de Supermercados -> Category: Supermercados
+    [502] Mapping Entity: Supermercado Marangatu - Miércoles de Su -> Category: Supermercados
+    [503] Mapping Entity: Game Core -> Category: Gastronomía
+    [504] Mapping Entity: Vintage and Wood -> Category: Mueblerías
+    [505] Mapping Entity: Naty Arnold Studio -> Category: Peluquerías y Spas
+    [506] Mapping Entity: Atenas Sports -> Category: Tiendas
+    [507] Mapping Entity: ACE Tape Ruvicha -> Category: Vehículos
+    [508] Mapping Entity: Supermercado MR Express - Miércoles de S -> Category: Supermercados
+    [509] Mapping Entity: Freesia Cosméticos -> Category: Tiendas
+    [510] Mapping Entity: Sanatorio Le Blanc -> Category: Salud
+    [511] Mapping Entity: Rural Makro -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [512] Mapping Entity: Acisa -> Category: Vehículos
+    [513] Mapping Entity: Alta Gracia Hotel - Restaurante (de las  -> Category: Gastronomía
+    [514] Mapping Entity: Ferrex -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [515] Mapping Entity: Aaron Express - Miércoles de Supermercad -> Category: Supermercados
+    [516] Mapping Entity: Madrid Center -> Category: Electrónica
+    [517] Mapping Entity: Zimmer -> Category: Tiendas
+    [518] Mapping Entity: Tiendas Gonzalito -> Category: Tiendas
+    [519] Mapping Entity: Supermercado Primavera - Miércoles de Su -> Category: Supermercados
+    [520] Mapping Entity: Farmacia Americana -> Category: Farmacias y Perfumerías
+    [521] Mapping Entity: Arandu Paper -> Category: Librería
+    [522] Mapping Entity: Rectora SAE -> Category: Hogar
+    [523] Mapping Entity: Tayanara Boutique -> Category: Tiendas
+    [524] Mapping Entity: Ahorramás "Miércoles de supermercados" -> Category: Supermercados
+    [525] Mapping Entity: Centric Shopping Pilar -> Category: Tiendas
+    [526] Mapping Entity: Jessica Valentina Lingerie  -> Category: Tiendas
+    [527] Mapping Entity: Dynamite Store -> Category: Tiendas
+    [528] Mapping Entity: Todo Luz -> Category: Tiendas
+    [529] Mapping Entity: Supermercado Sac - Miércoles de supermer -> Category: Supermercados
+    [530] Mapping Entity: Mas Chic Store -> Category: Tiendas
+    [531] Mapping Entity: Supermercado San Sebastian (Raidan Herma -> Category: Supermercados
+    [532] Mapping Entity: Shopping Vendome -> Category: Tiendas
+    [533] Mapping Entity: Sportfino -> Category: Tiendas
+    [534] Mapping Entity: Smash Padel -> Category: Tiendas
+    [535] Mapping Entity: Casa Mariela -> Category: Hogar
+    [536] Mapping Entity: Mapy  -> Category: Tiendas
+    [537] Mapping Entity: Pistacho -> Category: Tiendas
+    [538] Mapping Entity: Forever 21 -> Category: Tiendas
+    [539] Mapping Entity: Springfield - Privilege -> Category: Privilege
+    [540] Mapping Entity: Petrochaco -> Category: Estaciones de Servicios
+    [541] Mapping Entity: Archi - Miércoles de Supermercados -> Category: Supermercados
+    [542] Mapping Entity: Jack y Jones  -> Category: Tiendas
+    [543] Mapping Entity: Jack y Jones  -> Category: Tiendas
+    [544] Mapping Entity: Hoc Cell -> Category: Hogar
+    [545] Mapping Entity: Martel -> Category: Tiendas
+    [546] Mapping Entity: Quiero PY -> Category: Tiendas
+    [547] Mapping Entity: Asuncena - Grupo Maciel -  Miércoles de  -> Category: Supermercados
+    [548] Mapping Entity: America Shop -> Category: Electrónica
+    [549] Mapping Entity: Forever 21 - Privilege -> Category: Tiendas
+    [550] Mapping Entity: La Tienda Hesed -> Category: Tiendas
+    [551] Mapping Entity: Sport Cesped -> Category: Alianzas Continental
+    [552] Mapping Entity: Autoservicio Guille - Miércoles de Super -> Category: Supermercados
+    [553] Mapping Entity: ISDIN -> Category: Tiendas
+    [554] Mapping Entity: Los Hermanitos - Miércoles de Supermerca -> Category: Supermercados
+    [555] Mapping Entity: Supermercado Multicarnes - Miércoles de  -> Category: Supermercados
+    [556] Mapping Entity: Beef Shop - Miércoles de Supermercados -> Category: Supermercados
+    [557] Mapping Entity: ISDIN - Privilege -> Category: Privilege
+    [558] Mapping Entity: Chaco Outdoors -> Category: Caza y Pesca
+    [559] Mapping Entity: Real Restaurante -> Category: Alianzas Continental
+    [560] Mapping Entity: Jakare - La Tienda -> Category: Tiendas
+    [561] Mapping Entity: Queen Anne Importados -> Category: Tiendas
+    [562] Mapping Entity: Alma Novedades -> Category: Tiendas
+    [563] Mapping Entity: Champs Elysées -> Category: Tiendas
+    [564] Mapping Entity: Champs Elysées - Privilege -> Category: Privilege
+    [565] Mapping Entity: Women'Secret -> Category: Tiendas
+    [566] Mapping Entity: DV Cueros -> Category: Tiendas
+    [567] Mapping Entity: Biggie Express - Miércoles de supermerca -> Category: Supermercados
+    [568] Mapping Entity: Women'Secret - Privilege -> Category: Privilege
+    [569] Mapping Entity: Cadena Real Online - Miércoles de Superm -> Category: Supermercados
+    [570] Mapping Entity: Hotel Tower's -> Category: Hoteles
+    [571] Mapping Entity: One 2 One -> Category: Educación
+    [572] Mapping Entity: Pame Garelik Bags -> Category: Tiendas
+    [573] Mapping Entity: Protek -> Category: Seguros
+    [574] Mapping Entity: Maison Mint  -> Category: Peluquerías y Spas
+    [575] Mapping Entity: O Boticário - Privilege -> Category: Privilege
+    [576] Mapping Entity: JazBi Accesorios  -> Category: Tiendas
+    [577] Mapping Entity: Farmacia - Sanatorio Alemán -> Category: Farmacias y Perfumerías
+    [578] Mapping Entity: Petromax -> Category: Estaciones de Servicios
+    [579] Mapping Entity: Anjos Colchones -> Category: Mueblerías
+    [580] Mapping Entity: Vane Shop -> Category: Tiendas
+    [581] Mapping Entity: Carni Shop (Filas) - Miércoles de Superm -> Category: Supermercados
+    [582] Mapping Entity: Art Electric -> Category: Electrónica
+    [583] Mapping Entity: Casa Grutter- Miércoles de Supermercados -> Category: Supermercados
+    [584] Mapping Entity: Seguros Patria -> Category: Seguros
+    [585] Mapping Entity: Farmaelgue -> Category: Farmacias y Perfumerías
+    [586] Mapping Entity: Tower's Importados -> Category: Tiendas
+    [587] Mapping Entity: Itacuá Bienes Raíces -> Category: Inmobiliarias
+    [588] Mapping Entity: Comercial Baratodo - Miércoles de superm -> Category: Supermercados
+    [589] Mapping Entity: Luminotecnia -> Category: Hogar
+    [590] Mapping Entity: La Nutry -> Category: Gastronomía
+    [591] Mapping Entity: Automaq -> Category: Vehículos
+    [592] Mapping Entity: Celexx -> Category: Electrónica
+    [593] Mapping Entity: Alex Vidrios  -> Category: Tiendas
+    [594] Mapping Entity: Galvamax -> Category: Construcción
+    [595] Mapping Entity: Swarovski -> Category: Joyería 
+    [596] Mapping Entity: Burger King -> Category: Gastronomía
+    [597] Mapping Entity: Supermercado Santa Rosa de Lima - Miérco -> Category: Supermercados
+    [598] Mapping Entity: Supermercado San Vicente -> Category: Supermercados
+    [599] Mapping Entity: Calle 75 -> Category: Gastronomía
+    [600] Mapping Entity: Comercial Elena - Miércoles de Supermerc -> Category: Supermercados
+    [601] Mapping Entity: The Hobby Shop -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [602] Mapping Entity: Municipalidades -> Category: Municipalidades
+    [603] Mapping Entity: ZENOVA -> Category: Tiendas
+    [604] Mapping Entity: Rackpar -> Category: Construcción
+    [605] Mapping Entity: Electro 10 -> Category: Electrónica
+    [606] Mapping Entity: Farmalab -> Category: Farmacias y Perfumerías
+    [607] Mapping Entity: Comercial Liz - Miércoles de Supermercad -> Category: Supermercados
+    [608] Mapping Entity: La Economía - Miércoles de Supermercados -> Category: Supermercados
+    [609] Mapping Entity: Farmacenter -> Category: Farmacias y Perfumerías
+    [610] Mapping Entity: ConstruBrick -> Category: Construcción
+    [611] Mapping Entity: LT Supermercado - Miércoles de Supermerc -> Category: Supermercados
+    [612] Mapping Entity: Mateco -> Category: Construcción
+    [613] Mapping Entity: Farmacias Catedral -> Category: Farmacias y Perfumerías
+    [614] Mapping Entity: Supermercado Victor - Miércoles de Super -> Category: Supermercados
+    [615] Mapping Entity: Bella Casa -> Category: Hogar
+    [616] Mapping Entity: Total Gas -> Category: Tiendas
+    [617] Mapping Entity: Restaurante - Soho Savoy Hotel -> Category: Gastronomía
+    [618] Mapping Entity: Delia Elisa -> Category: Construcción
+    [619] Mapping Entity: Santa Catalina Maderas y Materiales de C -> Category: Construcción
+    [620] Mapping Entity: Don Beling  -> Category: Gastronomía
+    [621] Mapping Entity: Brebaje Bar Parrilla -> Category: Gastronomía
+    [622] Mapping Entity: Churrasquería García -> Category: Gastronomía
+    [623] Mapping Entity: Las Hortensias - Hotel -> Category: Hoteles
+    [624] Mapping Entity: Universo Emprendimientos -> Category: Construcción
+    [625] Mapping Entity: Bigg -> Category: Deportes
+    [626] Mapping Entity: El Harinero  -> Category: Gastronomía
+    [627] Mapping Entity: Asunción Tenis Club -> Category: Clubes
+    [628] Mapping Entity: Comercial Triangulo "Miércoles de superm -> Category: Supermercados
+    [629] Mapping Entity: Ánima - Anima   -> Category: Hogar
+    [630] Mapping Entity: Don Pedro - Tienda de Alimentos -> Category: Supermercados
+    [631] Mapping Entity: Boticario  -> Category: Gastronomía
+    [632] Mapping Entity: Centro Legrand -> Category: Peluquerías y Spas
+    [633] Mapping Entity: Nadia Cosméticos -> Category: Tiendas
+    [634] Mapping Entity: Bodega Boutique  -> Category: Tiendas
+    [635] Mapping Entity: La Cabra -> Category: Gastronomía
+    [636] Mapping Entity: Mecal Muebles -> Category: Mueblerías
+    [637] Mapping Entity: Body Sculpt -> Category: Tiendas
+    [638] Mapping Entity: Gaesa -> Category: Salud
+    [639] Mapping Entity: Sleep Center -> Category: Hogar
+    [640] Mapping Entity: Hair Recovery -> Category: Salud
+    [641] Mapping Entity: Farmacias Energy -> Category: Farmacias y Perfumerías
+    [642] Mapping Entity: Despensa Artu - Miércoles de Supermercad -> Category: Supermercados
+    [643] Mapping Entity: Cumana Yoga & Soul Gym -> Category: Deportes
+    [644] Mapping Entity: Gran Vía - Miércoles de Supermercados -> Category: Supermercados
+    [645] Mapping Entity: Tiendas Argor  -> Category: Tiendas
+    [646] Mapping Entity: Farmacity -> Category: Farmacias y Perfumerías
+    [647] Mapping Entity: La Brasileña- Shopping Dubai  -> Category: Gastronomía
+    [648] Mapping Entity: La Negrita -> Category: Gastronomía
+    [649] Mapping Entity: Centros educativos del país -> Category: Educación
+    [650] Mapping Entity: Infobanc S.A  -> Category: Educación
+    [651] Mapping Entity: El Ahorrazo - Miércoles de Supermercados -> Category: Supermercados
+    [652] Mapping Entity: KFC -> Category: Gastronomía
+    [653] Mapping Entity: El Amanecer - Miércoles de Supermercados -> Category: Supermercados
+    [654] Mapping Entity: Superspuma -> Category: Mueblerías
+    [655] Mapping Entity: Hotel Luxsur -> Category: Hoteles
+    [656] Mapping Entity: Sul Americana / Expo Pioneros - 2026 -> Category: Promociones especiales
+    [657] Mapping Entity: Takuare'e Restó -> Category: Gastronomía
+    [658] Mapping Entity: Sport Shop -> Category: Tiendas
+    [659] Mapping Entity: Hello Oven - Miércoles Supermercados  -> Category: Supermercados
+    [660] Mapping Entity: Dermash -> Category: Tiendas
+    [661] Mapping Entity: Malandras Grill -> Category: Gastronomía
+    [662] Mapping Entity: Paulista Grill Churrasquería -> Category: Gastronomía
+    [663] Mapping Entity: Hipermercado Luisito -  Miércoles de Sup -> Category: Supermercados
+    [664] Mapping Entity: Luna Jeans -> Category: Tiendas
+    [665] Mapping Entity: El Viejo Marino  -> Category: Gastronomía
+    [666] Mapping Entity: Superspuma - Día  del padre -> Category: Promociones especiales
+    [667] Mapping Entity: Restaurante - Don Papalo -> Category: Hoteles
+    [668] Mapping Entity: Mc Donald's -> Category: Gastronomía
+    [669] Mapping Entity: Superseis - Miércoles de Supermercados -> Category: Supermercados
+    [670] Mapping Entity: La Bomba Supermercados - Miércoles de Su -> Category: Supermercados
+    [671] Mapping Entity: La Familia Villalba - Miércoles de Super -> Category: Supermercados
+    [672] Mapping Entity: Librería Creativa -> Category: Librería
+    [673] Mapping Entity: Farmalife -> Category: Farmacias y Perfumerías
+    [674] Mapping Entity: Wish Boutique -> Category: Tiendas
+    [675] Mapping Entity: Fortezza -> Category: Hogar
+    [676] Mapping Entity: Casa de las Piscinas -> Category: Construcción
+    [677] Mapping Entity: La Sirenita - Miércoles de Supermercados -> Category: Supermercados
+    [678] Mapping Entity: Ña Virginia -> Category: Gastronomía
+    [679] Mapping Entity: Score Car -> Category: Vehículos
+    [680] Mapping Entity: Garden -> Category: Vehículos
+    [681] Mapping Entity: Automotor -> Category: Vehículos
+    [682] Mapping Entity: Lleva Viajes -> Category: Agencias de Viaje y Compañías Aéreas
+    [683] Mapping Entity: Intershop -> Category: Tiendas
+    [684] Mapping Entity: Kingo Supermercados - Miércoles de Super -> Category: Supermercados
+    [685] Mapping Entity: Total Abasto - Miércoles de Supermercado -> Category: Supermercados
+    [686] Mapping Entity: Eze Equipamientos -> Category: Vehículos
+    [687] Mapping Entity: Hotel Ibis -> Category: Hoteles
+    [688] Mapping Entity: Avant Padel -> Category: Deportes
+    [689] Mapping Entity: For Pets -> Category: Talabartería, Proveeduría, Veterinaria y Ferretería
+    [690] Mapping Entity: Resma - Papelería e Insumos -> Category: Librería
+    [691] Mapping Entity: Pandolfo -> Category: Construcción
+    [692] Mapping Entity: La Preferida - "Miércoles de Supermercad -> Category: Supermercados
+    [693] Mapping Entity: Linalu Supermercado - "Miércoles de supe -> Category: Supermercados
+    [694] Mapping Entity: Alhambra Alfombras -> Category: Tiendas
+    [695] Mapping Entity: Discovery Foot Wear -> Category: Tiendas
+    [696] Mapping Entity: Supermercado Santa Elena - Miércoles de  -> Category: Supermercados
+    [697] Mapping Entity: Hipermercado El Pueblo - Miércoles de su -> Category: Supermercados
+    [698] Mapping Entity: La Criolla - Miércoles de Supermercados -> Category: Supermercados
+    [699] Mapping Entity: Exel Turismo -> Category: Agencias de Viaje y Compañías Aéreas
+    [700] Mapping Entity: Casa interiores  -> Category: Hogar
+    [701] Mapping Entity: Deco Hogar - Los Hnos. S.A -> Category: Hogar
+    [702] Mapping Entity: Don Negro Comercial -> Category: Electrónica
+    [703] Mapping Entity: Supermercado Ára  - Miércoles de Superme -> Category: Supermercados
+    [704] Mapping Entity: Villa Sofía - Miércoles de supermercados -> Category: Supermercados
+    [705] Mapping Entity: Bertoni -> Category: Tiendas
+    [706] Mapping Entity: Body Club -> Category: Tiendas
+    [707] Mapping Entity: Motorrepuestos Carlos -> Category: Vehículos
+    [708] Mapping Entity: Parador Campo 9 -> Category: Gastronomía
+    [709] Mapping Entity: Avani -> Category: Peluquerías y Spas
+    [710] Mapping Entity: PL Detailing Studio -> Category: Vehículos
+    [711] Mapping Entity: Virgen del Rosario - Miércoles de Superm -> Category: Supermercados
+    [712] Mapping Entity: Doctor Hair -> Category: Salud
+    [713] Mapping Entity: Promoción Préstamos  Mundial de Futbol -> Category: Promociones especiales
+    [714] Mapping Entity: Chetos & Chetitos -> Category: Tiendas
+    [715] Mapping Entity: Fermaco -> Category: Construcción
+    [716] Mapping Entity: Supermercado Cavian - Miércoles de Super -> Category: Supermercados
+    [717] Mapping Entity: Mercadito Agrosah - Miércoles de Superme -> Category: Supermercados
+    [718] Mapping Entity: Mini Market San Nicolas - Miércoles de S -> Category: Supermercados
+    [719] Mapping Entity: Minimercado San Pedro - Miércoles de Sup -> Category: Supermercados
+    [720] Mapping Entity: Interlab - Grupo Guide -> Category: Salud
+    [721] Mapping Entity: Cuna Bella  -> Category: Tiendas
+    [722] Mapping Entity: Porkus - Miércoles de Supermercados -> Category: Supermercados
+    [723] Mapping Entity: Eurohome -> Category: Hogar
+    [724] Mapping Entity: Javi Deportes -> Category: Deportes
+    [725] Mapping Entity: Mango / Cortefiel / Pedro de Hierro -> Category: Promociones especiales
+    [726] Mapping Entity: Predileto  - Miércoles de supermercados  -> Category: Supermercados
+    [727] Mapping Entity: Rubencito - Miércoles de Supermercados -> Category: Supermercados
+    [728] Mapping Entity: Stock Supermercados - Miércoles de Super -> Category: Supermercados
+    [729] Mapping Entity: Ipacarai Import - Export S.A  -> Category: Tiendas
+    [730] Mapping Entity: Rookie -> Category: Tiendas
+    [731] Mapping Entity: SuperMás - Miércoles de Supermercados -> Category: Supermercados
+
+[*] Committing sanitized data matrix to file system: csv-continental_promociones.csv
+[✓] Scrape complete! Successfully archived 731 clean records without duplications.

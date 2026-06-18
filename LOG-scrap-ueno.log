@@ -1,0 +1,115 @@
+[*] Dynamic Month Target Path Set To: /beneficio-byc/jun2026/
+[*] Phase 1: Accessing Ueno Landing Portal -> https://www.ueno.com.py/alianzas-ueno/
+[✓] Isolated Master PDF Target: https://www.ueno.com.py/wp-content/uploads/2026/06/BENEFICIOS-ueno-junio2026.pdf
+[✓] Found 39 links in Master PDF.
+[*] Phase 2: Launching Dynamic Month Discovery Pipeline...
+[*] Discovering URLs via XML Sitemaps...
+   [-] Error processing sitemap node https://www.ueno.com.py/sitemap.xml: Couldn't find a tree builder with the features you requested: xml. Do you need to install a parser library?
+   [-] Error processing sitemap node https://www.ueno.com.py/page-sitemap.xml: Couldn't find a tree builder with the features you requested: xml. Do you need to install a parser library?
+   [-] Error processing sitemap node https://www.ueno.com.py/post-sitemap.xml: Couldn't find a tree builder with the features you requested: xml. Do you need to install a parser library?
+   [-] Error processing sitemap node https://www.ueno.com.py/wp-sitemap-posts-page-1.xml: Couldn't find a tree builder with the features you requested: xml. Do you need to install a parser library?
+[*] Verifying 205 candidates via fuzzing...
+[✓] Found 61 active dynamic path URLs.
+[P1] Processing [1/39]: https://www.ueno.com.py/informacion-legal/#list-3-2
+[P1] Processing [2/39]: https://youtu.be/0BSoe_mZArs?feature=shared
+[P1] Processing [3/39]: https://www.ueno.com.py/beneficio-byc/jun2026/primera-compra/
+[P1] Processing [4/39]: https://www.ueno.com.py/ueno-black-beneficios/
+[P1] Processing [5/39]: https://www.ueno.com.py/acciones-que-suman-upys/
+[P1] Processing [6/39]: https://www.ueno.com.py/beneficio-byc/jun2026/xbri/
+[P1] Processing [7/39]: https://www.ueno.com.py/beneficio-byc/jun2026/combustibles/
+[P1] Processing [8/39]: https://www.ueno.com.py/beneficio-byc/jun2026/petropar/
+[P1] Processing [9/39]: https://www.ueno.com.py/beneficio-byc/jun2026/hoteles/
+[P1] Processing [10/39]: https://ticketea.com.py/events/gorillaz-en-paraguay-the-mountain-tour-2026
+[P1] Processing [11/39]: https://ticketea.com.py/events/kany-garcia-puerta-abierta-tour-2026
+[P1] Processing [12/39]: https://www.ueno.com.py/beneficio-byc/jun2026/entretenimiento/
+[P1] Processing [13/39]: https://ticketea.com.py/events/ed-sheeran-en-paraguay
+[P1] Processing [14/39]: https://www.ueno.com.py/beneficio-byc/jun2026/feria-palmear/
+[P1] Processing [15/39]: https://www.ueno.com.py/beneficio-byc/jun2026/bares-y-boliches/
+[P1] Processing [16/39]: https://www.ueno.com.py/beneficio-byc/jun2026/supermercados/
+[P1] Processing [17/39]: https://www.ueno.com.py/beneficio-byc/jun2026/biggie/
+[P1] Processing [18/39]: https://www.ueno.com.py/beneficio-byc/jun2026/fortis/
+[P1] Processing [19/39]: https://www.ueno.com.py/beneficio-byc/jun2026/vernier/
+[P1] Processing [20/39]: https://www.ueno.com.py/beneficio-byc/jun2026/cuotas-alula/
+[P1] Processing [21/39]: https://www.ueno.com.py/beneficio-byc/jun2026/agencias-de-viajes/
+[P1] Processing [22/39]: https://www.ueno.com.py/beneficio-byc/jun2026/cuotas-sin-intereses/
+[P1] Processing [23/39]: https://www.ueno.com.py/beneficio-byc/jun2026/pagopar/
+[P1] Processing [24/39]: https://www.ueno.com.py/beneficio-byc/jun2026/cuotas-hendyla/
+[P1] Processing [25/39]: https://www.ueno.com.py/beneficio-byc/jun2026/cuotas-ueno-black/
+[P1] Processing [26/39]: https://www.ueno.com.py/beneficio-byc/jun2026/isalu/
+[P1] Processing [27/39]: https://www.ueno.com.py/beneficio-byc/jun2026/joyerias/
+[P1] Processing [28/39]: https://www.ueno.com.py/beneficio-byc/jun2026/farmacias/
+[P1] Processing [29/39]: https://www.ueno.com.py/beneficio-byc/jun2026/bienestar/
+[P1] Processing [30/39]: https://www.ueno.com.py/beneficio-byc/jun2026/optica-luce/
+[P1] Processing [31/39]: https://www.ueno.com.py/beneficio-byc/jun2026/puka/
+[P1] Processing [32/39]: https://www.ueno.com.py/beneficio-byc/jun2026/conto/
+[P1] Processing [33/39]: https://www.ueno.com.py/beneficio-byc/jun2026/muv/
+[P1] Processing [34/39]: https://www.ueno.com.py/beneficio-byc/jun2026/escuela-judicial/
+[P1] Processing [35/39]: https://www.ueno.com.py/beneficio-byc/jun2026/deportes/
+[P1] Processing [36/39]: https://www.ueno.com.py/beneficio-byc/jun2026/dba-club-ccp/
+[P1] Processing [37/39]: https://www.ueno.com.py/beneficio-byc/jun2026/dba-club-olimpia/
+[P1] Processing [38/39]: https://www.ueno.com.py/beneficio-byc/jun2026/clubes/
+[P1] Processing [39/39]: https://www.ueno.com.py/beneficio-byc/jun2026/exa-inter/
+[P2] Processing [1/61]: https://www.ueno.com.py/beneficio-byc/jun2026/farmacias/
+[P2] Processing [2/61]: https://www.ueno.com.py/beneficio-byc/jun2026/130/
+[P2] Processing [3/61]: https://www.ueno.com.py/beneficio-byc/jun2026/anualidad/
+[P2] Processing [4/61]: https://www.ueno.com.py/beneficio-byc/jun2026/club/
+[P2] Processing [5/61]: https://www.ueno.com.py/beneficio-byc/jun2026/700/
+[P2] Processing [6/61]: https://www.ueno.com.py/beneficio-byc/jun2026/nivel/
+[P2] Processing [7/61]: https://www.ueno.com.py/beneficio-byc/jun2026/pago/
+[P2] Processing [8/61]: https://www.ueno.com.py/beneficio-byc/jun2026/puka/
+[P2] Processing [9/61]: https://www.ueno.com.py/beneficio-byc/jun2026/tienda/
+[P2] Processing [10/61]: https://www.ueno.com.py/beneficio-byc/jun2026/bases/
+[P2] Processing [11/61]: https://www.ueno.com.py/beneficio-byc/jun2026/supermercados/
+[P2] Processing [12/61]: https://www.ueno.com.py/beneficio-byc/jun2026/inter/
+[P2] Processing [13/61]: https://www.ueno.com.py/beneficio-byc/jun2026/200/
+[P2] Processing [14/61]: https://www.ueno.com.py/beneficio-byc/jun2026/000/
+[P2] Processing [15/61]: https://www.ueno.com.py/beneficio-byc/jun2026/combustible/
+[P2] Processing [16/61]: https://www.ueno.com.py/beneficio-byc/jun2026/600/
+[P2] Processing [17/61]: https://www.ueno.com.py/beneficio-byc/jun2026/bienestar/
+[P2] Processing [18/61]: https://www.ueno.com.py/beneficio-byc/jun2026/125/
+[P2] Processing [19/61]: https://www.ueno.com.py/beneficio-byc/jun2026/100/
+[P2] Processing [20/61]: https://www.ueno.com.py/beneficio-byc/jun2026/biggie/
+[P2] Processing [21/61]: https://www.ueno.com.py/beneficio-byc/jun2026/farma/
+[P2] Processing [22/61]: https://www.ueno.com.py/beneficio-byc/jun2026/primera/
+[P2] Processing [23/61]: https://www.ueno.com.py/beneficio-byc/jun2026/combustibles/
+[P2] Processing [24/61]: https://www.ueno.com.py/beneficio-byc/jun2026/clubes/
+[P2] Processing [25/61]: https://www.ueno.com.py/beneficio-byc/jun2026/servicios/
+[P2] Processing [26/61]: https://www.ueno.com.py/beneficio-byc/jun2026/feria/
+[P2] Processing [27/61]: https://www.ueno.com.py/beneficio-byc/jun2026/autom/
+[P2] Processing [28/61]: https://www.ueno.com.py/beneficio-byc/jun2026/con/
+[P2] Processing [29/61]: https://www.ueno.com.py/beneficio-byc/jun2026/300/
+[P2] Processing [30/61]: https://www.ueno.com.py/beneficio-byc/jun2026/hoteles/
+[P2] Processing [31/61]: https://www.ueno.com.py/beneficio-byc/jun2026/reintegro/
+[P2] Processing [32/61]: https://www.ueno.com.py/beneficio-byc/jun2026/exa/
+[P2] Processing [33/61]: https://www.ueno.com.py/beneficio-byc/jun2026/160/
+[P2] Processing [34/61]: https://www.ueno.com.py/beneficio-byc/jun2026/180/
+[P2] Processing [35/61]: https://www.ueno.com.py/beneficio-byc/jun2026/cadena/
+[P2] Processing [36/61]: https://www.ueno.com.py/beneficio-byc/jun2026/black/
+[P2] Processing [37/61]: https://www.ueno.com.py/beneficio-byc/jun2026/deporte/
+[P2] Processing [38/61]: https://www.ueno.com.py/beneficio-byc/jun2026/ver/
+[P2] Processing [39/61]: https://www.ueno.com.py/beneficio-byc/jun2026/bares/
+[P2] Processing [40/61]: https://www.ueno.com.py/beneficio-byc/jun2026/2026/
+[P2] Processing [41/61]: https://www.ueno.com.py/beneficio-byc/jun2026/conto/
+[P2] Processing [42/61]: https://www.ueno.com.py/beneficio-byc/jun2026/escuela/
+[P2] Processing [43/61]: https://www.ueno.com.py/beneficio-byc/jun2026/power/
+[P2] Processing [44/61]: https://www.ueno.com.py/beneficio-byc/jun2026/shopping/
+[P2] Processing [45/61]: https://www.ueno.com.py/beneficio-byc/jun2026/500/
+[P2] Processing [46/61]: https://www.ueno.com.py/beneficio-byc/jun2026/xbri/
+[P2] Processing [47/61]: https://www.ueno.com.py/beneficio-byc/jun2026/0001/
+[P2] Processing [48/61]: https://www.ueno.com.py/beneficio-byc/jun2026/150/
+[P2] Processing [49/61]: https://www.ueno.com.py/beneficio-byc/jun2026/muv/
+[P2] Processing [50/61]: https://www.ueno.com.py/beneficio-byc/jun2026/para/
+[P2] Processing [51/61]: https://www.ueno.com.py/beneficio-byc/jun2026/cuotas/
+[P2] Processing [52/61]: https://www.ueno.com.py/beneficio-byc/jun2026/petropar/
+[P2] Processing [53/61]: https://www.ueno.com.py/beneficio-byc/jun2026/entretenimiento/
+[P2] Processing [54/61]: https://www.ueno.com.py/beneficio-byc/jun2026/automotor/
+[P2] Processing [55/61]: https://www.ueno.com.py/beneficio-byc/jun2026/800/
+[P2] Processing [56/61]: https://www.ueno.com.py/beneficio-byc/jun2026/deportes/
+[P2] Processing [57/61]: https://www.ueno.com.py/beneficio-byc/jun2026/250/
+[P2] Processing [58/61]: https://www.ueno.com.py/beneficio-byc/jun2026/fortis/
+[P2] Processing [59/61]: https://www.ueno.com.py/beneficio-byc/jun2026/vernier/
+[P2] Processing [60/61]: https://www.ueno.com.py/beneficio-byc/jun2026/400/
+[P2] Processing [61/61]: https://www.ueno.com.py/beneficio-byc/jun2026/albirroja/
+
+[*] Exporting data matrix to storage: csv-ueno_promociones.csv
+[✓] Success! 100 entries written to file.

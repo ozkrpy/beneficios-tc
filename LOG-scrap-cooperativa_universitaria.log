@@ -1,0 +1,164 @@
+[*] Connecting to index root: https://www.universitaria.coop/promociones
+[✓] Identified 23 major promotion sections.
+
+---> Entering Section: 'FAST FOOD'
+     Isolated 14 raw card containers. Filtering internal contents...
+     • Processing Card Asset: BURGER KING
+     • Processing Card Asset: BURGER KING 30% de descuento Todos los días BASES Y CONDICIONES BURGER KING
+     • Processing Card Asset: POPEYES POPEYES POPEYES BASES Y CONDICIONES POPEYES
+     • Processing Card Asset: SUBWAY SUBWAY SUBWAY BASES Y CONDICIONES SUBWAY
+
+---> Entering Section: 'FARMACIAS'
+     Isolated 26 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Farmatotal
+     • Processing Card Asset: Farmatotal 30% de Descuento Todos los Jueves
+     • Processing Card Asset: Farmaoliva 30% de Descuento Todos los miércoles
+     • Processing Card Asset: Farmacenter 30% de Descuento Todos los Martes
+     • Processing Card Asset: Farmacia Catedral Hasta 50% de Descuento Todos los viernes
+     • Processing Card Asset: Punto Farma Hasta 45% de Descuento* En productos seleccionados
+     • Processing Card Asset: FARMACIA ENERGY Todos los miércoles Hasta 30% de descuento
+
+---> Entering Section: 'SUPERMERCADOS'
+     Isolated 42 raw card containers. Filtering internal contents...
+     • Processing Card Asset: S6 | STOCK | DELI MARKET
+     • Processing Card Asset: S6 | STOCK | DELI MARKET 30% de descuento con QR TC Panal Todos los Viernes
+     • Processing Card Asset: Supermercado Metro 20% de descuento con QR TC Panal Todos los Martes
+     • Processing Card Asset: Hipermercado Luisito 20% de descuento con QR TC Panal Todos los lunes
+     • Processing Card Asset: Areté Supermercados 25% de descuento con QR TC Panal Todos los Sábados
+     • Processing Card Asset: Casa Paraná 25% de descuento con QR TC Panal Todos los Miércoles
+     • Processing Card Asset: Archi - La Tienda Archi 20% de Descuento con QR TC Panal Todos los Viernes
+     • Processing Card Asset: Fortis Mayorista 25% de Reintegro En fechas específicas
+     • Processing Card Asset: REAL 20% de Descuento con QR TC Panal Todos los Lunes
+     • Processing Card Asset: EL AHORRAZO 25% de Descuento con QR TC Panal Todos los Domingos
+
+---> Entering Section: 'MUEBLES'
+     Isolated 10 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Materassi
+     • Processing Card Asset: Materassi 20% de descuento Todos los días
+     • Processing Card Asset: Mecal Muebles MECAL MUEBLES 35% hasta 6 cuotas sin intereses
+
+---> Entering Section: 'ELECTRODOMÉSTICOS'
+     Isolated 22 raw card containers. Filtering internal contents...
+     • Processing Card Asset: BRISTOL
+     • Processing Card Asset: BRISTOL 10 cuotas sin intereses Con tarjetas de crédito Universitaria
+     • Processing Card Asset: NUCLEO SYSTEM 10% de descuento Todos los miércoles, feriados y días festivos
+     • Processing Card Asset: Olier 10 cuotas sin intereses Todos los días
+     • Processing Card Asset: Sara Comercial 20% de Descuento + 6 cuotas sin intereses Todos los Días
+     • Processing Card Asset: TUPI 10 cuotas sin intereses Con tarjetas de crédito Universitaria
+
+---> Entering Section: 'PRENDAS, CALZADOS Y ACCESORIOS'
+     Isolated 2 raw card containers. Filtering internal contents...
+
+---> Entering Section: 'HOTELES'
+     Isolated 14 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Hotel Cabaña Don Oscar
+     • Processing Card Asset: Hotel Cabaña Don Oscar 20% de descuento Todos los días
+     • Processing Card Asset: Malian Malian Descuentos especiales.
+     • Processing Card Asset: Las Hortensias Las Hortensias Descuentos especiales.
+
+---> Entering Section: 'TIENDAS'
+     Isolated 10 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Essen
+     • Processing Card Asset: Essen 30% de Descuento + 6 cuotas sin intereses Todos los Días
+     • Processing Card Asset: Ferrex 6 cuotas sin intereses Con tarjetas de crédito Universitaria
+
+---> Entering Section: 'ELECTRÓNICA'
+     Isolated 10 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Nissei
+     • Processing Card Asset: Nissei 10 cuotas sin intereses Todos los días
+     • Processing Card Asset: CELL SHOP IMPORTADO 10 cuotas sin intereses Todos los días
+
+---> Entering Section: 'INSTITUCIONES EDUCATIVAS'
+     Isolated 54 raw card containers. Filtering internal contents...
+     • Processing Card Asset: AFS
+     • Processing Card Asset: AFS AFS Descuento exclusivo
+     • Processing Card Asset: CIAE & ASOC. Hasta 25% de descuento Todos los días
+     • Processing Card Asset: UCSA UNIVERSIDAD UCSA UNIVERSIDAD UCSA BASES Y CONDICIONES
+     • Processing Card Asset: UNADES UNADES 10% de descuento
+     • Processing Card Asset: Universidad Autónoma de Asunción (UAA) 20% de descuento Todos los días
+     • Processing Card Asset: Universidad Autónoma del Paraguay Hasta 15% de descuento Todos los días
+     • Processing Card Asset: UNIVERSIDAD CATÓLICA UNIVERSIDAD CATÓLICA UNIVERSIDAD CATÓLICA BASES Y CONDICIONES
+     • Processing Card Asset: Universidad Central 30% de descuento Todos los días
+     • Processing Card Asset: Universidad Centro Médico Bautista 20% de descuento Todos los días
+     • Processing Card Asset: Universidad Columbia Hasta 15% de descuento Todos los días
+     • Processing Card Asset: Universidad Nihon Gakko Hasta 30% de descuento Todos los días
+     • Processing Card Asset: Universidad San Ignacio de Loyola Hasta 10% de descuento Todos los días
+     • Processing Card Asset: Universidad UCOM Hasta 10% de descuento Todos los días
+
+---> Entering Section: 'MECÁNICA'
+     Isolated 18 raw card containers. Filtering internal contents...
+     • Processing Card Asset: NEUMATEC
+     • Processing Card Asset: NEUMATEC NEUMATEC 10% de descuento
+     • Processing Card Asset: AUTOPAR AUTOPAR 35% de descuento
+     • Processing Card Asset: SCORECAR
+
+---> Entering Section: 'INMUEBLES'
+     Isolated 30 raw card containers. Filtering internal contents...
+     • Processing Card Asset: HIGHLANDS Lagoon Lifestyle
+     • Processing Card Asset: HIGHLANDS Lagoon Lifestyle Bonos para socios Todos los días
+     • Processing Card Asset: Grupo Victoria l 10% de descuento Sobre precio de lista
+     • Processing Card Asset: La Ponde S.A. Precio Preferencial Todos los Días
+     • Processing Card Asset: Las Lomas Country 10% de descuento con un crédito Todos los días
+     • Processing Card Asset: Los Castaños Todos los días Con un crédito Vivienda
+     • Processing Card Asset: VERSÁTIL INMOBILIARIA VERSÁTIL INMOBILIARIA Descuento de hasta 13%, aplicado sobre el valor de venta.
+     • Processing Card Asset: Inmobiliaria Esteche 5% con un crédito Universitaria Todos los días
+
+---> Entering Section: 'COMPRAS POR INTERNET'
+     Isolated 2 raw card containers. Filtering internal contents...
+
+---> Entering Section: 'CONSTRUCCIÓN Y AFINES'
+     Isolated 2 raw card containers. Filtering internal contents...
+
+---> Entering Section: 'ÓPTICAS'
+     Isolated 22 raw card containers. Filtering internal contents...
+     • Processing Card Asset: JOSE A. CARRON
+     • Processing Card Asset: JOSE A. CARRON BASES Y CONDICIONES
+     • Processing Card Asset: Meister Óptica Meister 15% de descuento
+     • Processing Card Asset: ÓPTICA B&E - CDE 10% de descuento Armazones y Cristales
+     • Processing Card Asset: ÓPTICA CARRON ÓPTICA CARRON Hasta 20% de Descuento
+     • Processing Card Asset: Óptica Luce 30% de Descuento Todos los Días
+
+---> Entering Section: 'LABORATORIOS'
+     Isolated 10 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Biogenic
+     • Processing Card Asset: Biogenic Biogenic 20% de descuento
+     • Processing Card Asset: MEYERLAB BASES Y CONDICIONES
+
+---> Entering Section: 'VARIOS'
+     Isolated 6 raw card containers. Filtering internal contents...
+     • Processing Card Asset: El Lector
+     • Processing Card Asset: El Lector 15% de Descuento(*) Todos los días
+
+---> Entering Section: 'SALÓN DE EVENTOS'
+     Isolated 2 raw card containers. Filtering internal contents...
+
+---> Entering Section: 'SERVICIOS'
+     Isolated 10 raw card containers. Filtering internal contents...
+     • Processing Card Asset: CUSAT
+     • Processing Card Asset: CUSAT CUSAT 25% de descuento
+     • Processing Card Asset: DG Control y Servicios | Control de Plagas DG Control y Servicios Todos los días
+
+---> Entering Section: 'ESTÉTICA'
+     Isolated 10 raw card containers. Filtering internal contents...
+     • Processing Card Asset: BELLMONT BARBERÍA
+     • Processing Card Asset: BELLMONT BARBERÍA 20% de Descuento Todos los Días
+     • Processing Card Asset: Sempre Bela 10% de descuento Martes y Sábados
+
+---> Entering Section: 'GIMNASIOS'
+     Isolated 2 raw card containers. Filtering internal contents...
+
+---> Entering Section: 'SALUD'
+     Isolated 18 raw card containers. Filtering internal contents...
+     • Processing Card Asset: ASISMED
+     • Processing Card Asset: ASISMED ASISMED Hasta 10% de descuento
+     • Processing Card Asset: CLIO COBERTURA ODONTOLÓGICA 15% de descuento Todos los días
+     • Processing Card Asset: OAMI Medicina Pre-Paga 10% de Descuento Todos los días
+     • Processing Card Asset: Servicio Médico Migone Todos los días 10% de Descuento
+
+---> Entering Section: 'ESTACIONES DE SERVICIO'
+     Isolated 6 raw card containers. Filtering internal contents...
+     • Processing Card Asset: Estacion de Servicio ENERGY
+     • Processing Card Asset: Estacion de Servicio ENERGY 30% de descuento Todos los días
+
+[*] Exporting aligned data to: csv-cooperativa_universitaria_promociones.csv
+[✓] Scraping complete! 90 unique cards saved cleanly.
