@@ -1,187 +1,300 @@
-import os
 import io
+import random
 import re
-import csv
 import time
-import requests
-from bs4 import BeautifulSoup
-from urllib.parse import urljoin, unquote
-import pypdf
-from datetime import datetime
+from urllib.parse import urljoin
 
-# Configuration
+import pypdf
+from bs4 import BeautifulSoup
+
+from promo_common import (
+    ANALYSIS_TEXT_MAX,
+    build_row,
+    print_summary,
+    split_offer_terms,
+    write_rows,
+)
+
+# --- HTTP client -----------------------------------------------------------
+# curl_cffi impersonates a real Chrome TLS/HTTP2 fingerprint, which is what
+# most modern WAFs check. cloudscraper is kept only as a fallback.
+try:
+    from curl_cffi import requests as http_client
+    HAVE_CURL_CFFI = True
+except ImportError:
+    import cloudscraper
+    HAVE_CURL_CFFI = False
+
 BASE_URL = "https://www.universitaria.coop"
-START_URL = f"{BASE_URL}/promociones"
+PROMO_INDEX_URL = f"{BASE_URL}/promociones"
 CSV_FILENAME = "csv-cooperativa_universitaria_promociones.csv"
 INSTITUTION_NAME = "Cooperativa Universitaria"
 
-REQUEST_DELAY = 5.0  # Politeness interval
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-}
+# Randomized delay (seconds). Because the session reuses cookies/connection,
+# a shorter, jittered delay is usually fine. Raise it if 403/429 comes back.
+MIN_DELAY, MAX_DELAY = 2.0, 4.0
 
-def extract_pdf_snippet(pdf_bytes, max_chars=1000):
-    """Extracts raw text from a PDF stream up to N characters."""
+# If the plain session gets a 403, open a real browser once to pass the
+# challenge and copy its cookies + User-Agent into the session.
+# Requires: pip install playwright && playwright install chromium
+USE_BROWSER_FALLBACK = True
+
+SKIP_HREF_PREFIXES = ("#", "javascript:", "mailto:", "tel:", "whatsapp:")
+CARD_CLASS_HINTS = ("card", "promo", "item", "comercio", "box")
+
+
+# --- Helpers ---------------------------------------------------------------
+def create_session():
+    if HAVE_CURL_CFFI:
+        print("[*] Using curl_cffi (Chrome TLS impersonation)")
+        return http_client.Session(impersonate="chrome")
+    print("[*] curl_cffi not installed, falling back to cloudscraper")
+    return cloudscraper.create_scraper(
+        browser={"browser": "chrome", "platform": "windows", "desktop": True}
+    )
+
+
+def polite_get(session, url, timeout=15):
+    """GET with a randomized delay, reusing the same session/cookies."""
+    time.sleep(random.uniform(MIN_DELAY, MAX_DELAY))
+    return session.get(url, timeout=timeout)
+
+
+def bootstrap_with_browser(session, url):
+    """Pass the bot challenge in a real browser and copy cookies/UA to session."""
     try:
-        pdf_file = io.BytesIO(pdf_bytes)
-        reader = pypdf.PdfReader(pdf_file)
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("[-] Playwright not installed; skipping browser fallback.")
+        return False
+
+    print("[*] Opening a real browser to obtain clearance cookies...")
+    with sync_playwright() as p:
+        # headless=False is much less likely to be flagged than headless mode
+        browser = p.chromium.launch(headless=False)
+        context = browser.new_context()
+        page = context.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+
+        # Wait for a possible "Just a moment..." challenge to finish
+        for _ in range(30):
+            if "just a moment" not in page.title().lower():
+                break
+            page.wait_for_timeout(1000)
+        page.wait_for_timeout(2000)
+
+        user_agent = page.evaluate("navigator.userAgent")
+        cookies = context.cookies()
+        browser.close()
+
+    # The UA must match the browser that earned the cookies
+    session.headers["User-Agent"] = user_agent
+    for c in cookies:
+        session.cookies.set(c["name"], c["value"], domain=c["domain"])
+    print(f"[✓] Copied {len(cookies)} cookies from the browser session.")
+    return True
+
+
+def extract_pdf_text(pdf_bytes, max_chars=ANALYSIS_TEXT_MAX):
+    """Returns (text, status) for a PDF. The text is not shortened for storage here."""
+    try:
+        reader = pypdf.PdfReader(io.BytesIO(pdf_bytes), strict=False)
         full_text = ""
         for page in reader.pages:
             page_text = page.extract_text()
             if page_text:
                 full_text += page_text + " "
-            if len(full_text) >= max_chars * 2:
+            if len(full_text) >= max_chars:
                 break
-        cleaned_text = re.sub(r'\s+', ' ', full_text).strip()
-        return cleaned_text[:max_chars] if cleaned_text else "[Scanned Image/No Text Layer]"
+        cleaned = re.sub(r"\s+", " ", full_text).strip()
+        if not cleaned:
+            return "", "empty_text (no text layer in PDF)"
+        return cleaned[:max_chars], "ok"
     except Exception as e:
-        return f"[Error parsing PDF text: {str(e)}]"
+        return "", f"error: parsing PDF text: {e}"
 
-def main():
-    print(f"[*] Connecting to index root: {START_URL}")
+
+def is_valid_href(href):
+    return bool(href) and not href.strip().lower().startswith(SKIP_HREF_PREFIXES)
+
+
+def has_card_class(tag):
+    classes = " ".join(tag.get("class", [])).lower()
+    return any(hint in classes for hint in CARD_CLASS_HINTS)
+
+
+def find_cards(soup):
+    """
+    Return only the innermost card-like elements that wrap a usable link.
+    This avoids matching a container AND every nested wrapper inside it.
+    """
+    candidates = [
+        tag
+        for tag in soup.find_all(["div", "li", "article", "section", "a"])
+        if has_card_class(tag)
+        and any(is_valid_href(a["href"]) for a in tag.find_all("a", href=True))
+    ]
+    candidate_ids = {id(c) for c in candidates}
+
+    innermost = []
+    for tag in candidates:
+        has_candidate_descendant = any(id(d) in candidate_ids for d in tag.find_all(True))
+        if not has_candidate_descendant:
+            innermost.append(tag)
+    return innermost
+
+
+def fetch_detail_text(session, promo_url, cache, max_chars=ANALYSIS_TEXT_MAX):
+    """
+    Fetch a detail page/PDF once; later calls for the same URL hit the cache.
+    Returns (text, source_type, status).
+    """
+    if promo_url in cache:
+        return cache[promo_url]
+
     try:
-        response = requests.get(START_URL, headers=HEADERS, timeout=15)
-        response.raise_for_status()
+        resp = polite_get(session, promo_url, timeout=15)
+        if resp.status_code != 200:
+            result = ("", "unknown", f"error: HTTP {resp.status_code} fetching detail page")
+        else:
+            content_type = resp.headers.get("Content-Type", "").lower()
+            if ".pdf" in promo_url.lower() or "application/pdf" in content_type:
+                text, status = extract_pdf_text(resp.content, max_chars=max_chars)
+                result = (text, "pdf", status)
+            else:
+                detail_soup = BeautifulSoup(resp.text, "html.parser")
+                for tag in detail_soup(["script", "style", "noscript", "header", "nav", "footer", "aside"]):
+                    tag.decompose()
+                text = re.sub(r"\s+", " ", detail_soup.get_text(separator=" ", strip=True))
+                result = (text[:max_chars], "html", "ok" if text else "empty_text")
     except Exception as e:
-        print(f"[-] Root connection failed: {e}")
+        result = ("", "unknown", f"error: fetching detail page: {e}")
+
+    cache[promo_url] = result
+    return result
+
+
+# --- Main ------------------------------------------------------------------
+def main():
+    print("[*] Initializing session...")
+    session = create_session()
+
+    try:
+        print(f"[*] Connecting to: {PROMO_INDEX_URL}")
+        response = polite_get(session, PROMO_INDEX_URL)
+
+        if response.status_code == 403 and USE_BROWSER_FALLBACK:
+            print("[!] Got 403, trying browser-based clearance...")
+            if bootstrap_with_browser(session, PROMO_INDEX_URL):
+                response = polite_get(session, PROMO_INDEX_URL)
+
+        if response.status_code != 200:
+            print(f"[-] Failed to load main page. Status code: {response.status_code}")
+            print(f"    Server: {response.headers.get('Server')}, "
+                  f"cf-mitigated: {response.headers.get('cf-mitigated')}")
+            print(f"    Body start: {response.text[:300]!r}")
+            return
+    except Exception as e:
+        print(f"[-] Connection error to root URL: {e}")
         return
 
-    soup = BeautifulSoup(response.text, 'html.parser')
-    
-    # Identify the major category blocks
-    category_elements = soup.find_all(class_=lambda x: x and 'item-promociones' in x)
-    categories = []
-    
-    for idx, element in enumerate(category_elements):
-        link_tag = element if element.name == 'a' else element.find('a', href=True)
-        if link_tag and link_tag.get('href'):
-            section_name = element.get_text(strip=True) or link_tag.get('title', f"Category {idx+1}")
-            categories.append({
-                'name': section_name,
-                'url': urljoin(BASE_URL, link_tag['href'])
-            })
+    soup = BeautifulSoup(response.text, "html.parser")
 
-    print(f"[✓] Identified {len(categories)} major promotion sections.")
+    categories = soup.find_all(class_=lambda x: x and "item-promociones" in str(x))
+    print(f"[✓] Successfully identified {len(categories)} promotion sections.")
+
     output_rows = []
-    
-    # ==================== DEDUPLICATION REGISTRY ====================
-    # Keeps track of unique assets globally to prevent nested container double-counting
-    seen_promos = set()
+    seen_promos = set()      # (business name, url) fingerprints
+    detail_cache = {}        # url -> (text, source_type, status), one fetch per URL
+    visited_categories = set()
 
-    # Loop through each major category page
-    for cat in categories:
-        print(f"\n---> Entering Section: '{cat['name']}'")
-        time.sleep(REQUEST_DELAY)
-        
-        try:
-            cat_response = requests.get(cat['url'], headers=HEADERS, timeout=15)
-            cat_response.raise_for_status()
-        except Exception as e:
-            print(f"     [-] Skipping sub-page path: {e}")
-            continue
-            
-        cat_soup = BeautifulSoup(cat_response.text, 'html.parser')
-        
-        # Strip away common noise containers (Header, Footer, Sidebars)
-        for noise_tag in ['footer', 'header', 'nav', 'aside', '.footer', '.header']:
-            for found in cat_soup.select(noise_tag):
-                found.decompose() 
-        
-        # Target the explicit parent grid container holding the cards
-        main_content_area = (
-            cat_soup.find('main') or 
-            cat_soup.find(id='content') or 
-            cat_soup.find(class_='component-content') or
-            cat_soup.find(class_='item-page') or
-            cat_soup.body
+    for idx, cat in enumerate(categories):
+        cat_title_elem = cat.find(["h2", "h3", "h4", "span", "a"])
+        cat_name = (
+            cat_title_elem.get_text(strip=True) if cat_title_elem else f"Category {idx + 1}"
         )
-        
-        # Identify individual card boundaries dynamically
-        cards = main_content_area.find_all(class_=lambda x: x and any(term in x.lower() for term in ['card', 'promo', 'box-item', 'col-', 'grid-item']))
-        
-        if not cards:
-            pdf_anchors = [a for a in main_content_area.find_all('a', href=True) if '.pdf' in a['href'].lower()]
-            cards = [a.find_parent(['div', 'article', 'li']) for a in pdf_anchors]
-            cards = list(filter(None, set(cards))) 
-            
-        print(f"     Isolated {len(cards)} raw card containers. Filtering internal contents...")
-        
-        # Extract fields strictly *inside* each isolated card container
-        for card in cards:
-            pdf_link_tag = card.find('a', href=True, string=lambda text: text and '.pdf' in text.lower()) or \
-                           card.find('a', href=re.compile(r'\.pdf$', re.IGNORECASE))
-            
-            if not pdf_link_tag:
-                continue 
-                
-            pdf_url = urljoin(BASE_URL, pdf_link_tag['href'])
-            
-            # Extract business name cleanly
-            heading_el = card.find(['h3', 'h4', 'h2', 'h5', 'strong'])
-            if heading_el:
-                business_name = heading_el.get_text(strip=True)
-            else:
-                business_name = pdf_link_tag.get_text(strip=True)
-                
-            if not business_name or any(g in business_name.lower() for g in ['ver', 'bases', 'condiciones', 'pdf', 'descargar']):
-                all_card_text = card.get_text(" ", strip=True)
-                business_name = all_card_text.split("Ver")[0].split("Bases")[0].strip()
-            
-            if not business_name or len(business_name) < 2:
-                business_name = os.path.splitext(os.path.basename(unquote(pdf_link_tag['href'])))[0].replace('-', ' ').title()
 
-            # ==================== DEDUPLICATION LAYER ====================
-            # Generate a unique structural fingerprint for this specific merchant item
-            promo_fingerprint = (business_name.lower().strip(), pdf_url.lower().strip())
-            
-            if promo_fingerprint in seen_promos:
-                # Silently skip because this nested component or link was already handled
+        cat_link_elem = cat.find("a", href=True)
+        if not cat_link_elem or not is_valid_href(cat_link_elem["href"]):
+            continue
+
+        cat_url = urljoin(BASE_URL, cat_link_elem["href"])
+        if cat_url in visited_categories:
+            continue
+        visited_categories.add(cat_url)
+
+        print(f"\n[*] Exploring Category: {cat_name} -> {cat_url}")
+
+        try:
+            cat_resp = polite_get(session, cat_url)
+            if cat_resp.status_code != 200:
+                print(f"[-] Skipped category due to status: {cat_resp.status_code}")
                 continue
-                
-            # Register asset to block future duplicates
-            seen_promos.add(promo_fingerprint)
-            # =============================================================
+        except Exception as e:
+            print(f"[-] Error loading category page {cat_url}: {e}")
+            continue
 
-            print(f"     • Processing Card Asset: {business_name}")
-            
-            # Download file data stream safely
-            time.sleep(REQUEST_DELAY)
-            try:
-                pdf_res = requests.get(pdf_url, headers=HEADERS, timeout=15)
-                pdf_res.raise_for_status()
-                snippet = extract_pdf_snippet(pdf_res.content, max_chars=1000)
-            except Exception as e:
-                snippet = f"[Network error reading file: {e}]"
+        cat_soup = BeautifulSoup(cat_resp.text, "html.parser")
 
-            current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # Remove structural elements so nav/footer links aren't treated as offers
+        for element in cat_soup.find_all(["footer", "header", "nav", "aside"]):
+            element.decompose()
 
-            output_rows.append({
-                "Institution": INSTITUTION_NAME,
-                "Major Section": cat['name'],
-                "Business Name": business_name,
-                "PDF URL": pdf_url,
-                "Text Snippet (First 1000 Chars)": snippet,
-                "Scraped Date": current_date
-            })
+        cards = find_cards(cat_soup)
+        print(f"    [+] Found {len(cards)} business elements.")
 
-    # Export unique database records to CSV file
+        for card in cards:
+            name_elem = card.find(["h2", "h3", "h4", "strong"]) or card.find(["span", "a"])
+            if not name_elem:
+                continue
+
+            business_name = name_elem.get_text(strip=True)
+            if not business_name or len(business_name) < 2:
+                continue
+
+            link_elem = next(
+                (a for a in card.find_all("a", href=True) if is_valid_href(a["href"])),
+                None,
+            )
+            if not link_elem:
+                continue
+            promo_url = urljoin(cat_url, link_elem["href"])
+
+            # Never re-scrape the category page itself as if it were an offer
+            if promo_url.rstrip("/") == cat_url.rstrip("/"):
+                continue
+
+            fingerprint = (business_name.lower().strip(), promo_url.lower().strip())
+            if fingerprint in seen_promos:
+                continue
+            seen_promos.add(fingerprint)
+
+            text, source_type, status = fetch_detail_text(session, promo_url, detail_cache)
+            offer_text, terms_text = split_offer_terms(text) if text else ("", "")
+
+            output_rows.append(
+                build_row(
+                    institution=INSTITUTION_NAME,
+                    section=cat_name,
+                    business=business_name,
+                    source_url=promo_url,
+                    source_type=source_type,
+                    offer_text=offer_text,
+                    terms_text=terms_text,
+                    source_id=promo_url,
+                    status=status,
+                )
+            )
+            print(f"        [✓] Scraped: {business_name}")
+
     if output_rows:
-        print(f"\n[*] Exporting aligned data to: {CSV_FILENAME}")
-        fields = [
-            "Institution", 
-            "Major Section", 
-            "Business Name", 
-            "PDF URL", 
-            "Text Snippet (First 1000 Chars)",
-            "Scraped Date"
-        ]
-        with open(CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig') as f:
-            writer = csv.DictWriter(f, fieldnames=fields)
-            writer.writeheader()
-            writer.writerows(output_rows)
-        print(f"[✓] Scraping complete! {len(output_rows)} unique cards saved cleanly.")
+        print(f"\n[*] Exporting normalized dataset to: {CSV_FILENAME}")
+        write_rows(CSV_FILENAME, output_rows)
+        print_summary(output_rows)
+        print(f"[✓] Scraping complete! {len(output_rows)} unique promotions saved.")
     else:
-        print("\n[-] Extraction complete: 0 unique promotional cards resolved.")
+        print("\n[-] Extraction complete: 0 promotional cards resolved.")
+
 
 if __name__ == "__main__":
     main()

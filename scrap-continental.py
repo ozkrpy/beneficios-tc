@@ -1,23 +1,17 @@
-import os
 import re
-import csv
-import time
+
 import requests
-from datetime import datetime
+
+from promo_common import build_row, clean_text, fold, print_summary, write_rows
 
 # =============================================================================
-# CONFIGURACIÓN OPTIMIZADA (Una sola petición global al catálogo)
+# CONFIGURACIÓN (Extracción directa desde API JSON)
 # =============================================================================
 INSTITUTION_NAME = "Banco Continental"
-
-# RECOMENDACIÓN: Reemplaza esta URL por la dirección exacta que copiaste 
-# desde la pestaña Network (Fetch/XHR) al recargar con F5.
-API_COMERCIOS_URL = (
-    "https://www.bancontinental.com.py/api/comercios?_limit=-1"
-)
+MAIN_BENEFITS_URL = "https://www.bancontinental.com.py/#/club-continental/"
+API_COMERCIOS_URL = "https://www.bancontinental.com.py/api/comercios?_limit=-1"
 
 CSV_FILENAME = "csv-continental_promociones.csv"
-REQUEST_DELAY = 5.0  # Prácticamente inmediato ya que no requiere sub-páginas
 
 HEADERS = {
     "User-Agent": (
@@ -26,149 +20,116 @@ HEADERS = {
         "Chrome/120.0.0.0 Safari/537.36"
     ),
     "Accept": "application/json, text/plain, */*",
-    "Referer": "https://www.bancontinental.com.py/"
+    "Referer": "https://www.bancontinental.com.py/",
 }
 
+
 def clean_text_block(raw_text):
-    """Limpia el exceso de espacios, tabulaciones y saltos de línea."""
+    """Quita etiquetas HTML remanentes del JSON y normaliza espacios."""
     if not raw_text:
         return ""
-    cleaned = re.sub(r'\s+', ' ', raw_text).strip()
-    return cleaned[:1000]
+    return clean_text(re.sub(r"<[^>]+>", " ", str(raw_text)))
 
-def main():
-    print(f"[*] Starting optimized pipeline for: {INSTITUTION_NAME}")
-    output_rows = []
-    seen_promos = set()  # Set de control para evitar duplicados estrictos
-    
-    # -------------------------------------------------------------------------
-    # FASE 1: Descarga del Payload Único de Comercios
-    # -------------------------------------------------------------------------
-    print(f"[*] Fetching master catalogue from API: {API_COMERCIOS_URL}")
+
+def run_scraper():
+    print(f"[*] Starting scraper module for: {INSTITUTION_NAME}")
+    print("[*] Fetching master promotional catalog metadata from API...")
+
     try:
-        response = requests.get(API_COMERCIOS_URL, headers=HEADERS, timeout=20)
+        response = requests.get(API_COMERCIOS_URL, headers=HEADERS, timeout=30)
         response.raise_for_status()
         comercios_data = response.json()
     except Exception as e:
-        print(f"[-] Critical Error fetching master data stream: {e}")
+        print(f"[X] Critical error connecting to Continental API: {e}")
         return
 
-    # Normalización adaptativa de la estructura JSON de Strapi/Angular
-    if isinstance(comercios_data, dict):
-        # Strapi v4 envuelve las listas bajo la propiedad raíz 'data'
-        comercios_list = comercios_data.get('data', [])
-    else:
-        comercios_list = comercios_data
+    # Validar que la respuesta sea una lista de objetos
+    if not isinstance(comercios_data, list):
+        if isinstance(comercios_data, dict) and "data" in comercios_data:
+            comercios_data = comercios_data["data"]
+        else:
+            print("[X] Unexpected API JSON structure.")
+            return
 
-    if not comercios_list:
-        print("[-] Aborting: No business entries detected in the response body.")
-        return
+    print(f"[✓] Successfully retrieved {len(comercios_data)} raw merchant items.")
+    if comercios_data and isinstance(comercios_data[0], dict):
+        # Handy to discover whether the API exposes a structured day field
+        print(f"[i] API item keys: {sorted(comercios_data[0].keys())}")
 
-    print(f"[✓] Successfully downloaded {len(comercios_list)} total objects.")
-    print("[*] Processing elements and resolving relational attributes...\n")
+    output_rows = []
+    seen_promos = set()
 
-    # -------------------------------------------------------------------------
-    # FASE 2: Iteración y mapeo directo sobre el set de datos plano
-    # -------------------------------------------------------------------------
-    for idx, item in enumerate(comercios_list, start=1):
-        # Inicialización de variables de extracción por registro
-        business_name = "Promo General"
-        raw_conditions = ""
-        category_name = "Alianzas Continental"  # Categoría de respaldo
-        promo_id = str(idx)
-
-        if isinstance(item, dict):
-            promo_id = str(item.get('id', promo_id))
-            
-            # Condicional de desestructuración para esquemas Strapi v4 (attributes)
-            if 'attributes' in item:
-                attrs = item.get('attributes', {})
-                business_name = attrs.get('nombre', attrs.get('title', 'Promo'))
-                raw_conditions = attrs.get('descripcion', attrs.get('texto', ''))
-                
-                # Intentar extraer el rubro dinámico si viene como relación
-                rubro_obj = attrs.get('rubro', attrs.get('categoria', {}))
-                if isinstance(rubro_obj, dict):
-                    r_data = rubro_obj.get('data', {})
-                    if isinstance(r_data, dict):
-                        r_attrs = r_data.get('attributes', {})
-                        category_name = r_attrs.get('nombre', category_name)
-                    else:
-                        category_name = rubro_obj.get('nombre', category_name)
-            else:
-                # Esquema de API plana estándar (Strapi v3 o desarrollos propios)
-                business_name = item.get('nombre', item.get('comercio', 'Promo'))
-                raw_conditions = item.get('descripcion', item.get('texto', ''))
-                
-                # Extracción del rubro en raíces de primer nivel
-                rubro_node = item.get('rubro', item.get('categoria', {}))
-                if isinstance(rubro_node, dict):
-                    category_name = rubro_node.get('nombre', category_name)
-                elif isinstance(rubro_node, str):
-                    category_name = rubro_node
-
-        # Control de Duplicados: Si ya procesamos este ID exacto, lo omitimos
-        if promo_id in seen_promos:
+    for item in comercios_data:
+        if not isinstance(item, dict):
             continue
-        seen_promos.add(promo_id)
 
-        # Limpieza de textos para la persistencia de datos en columnas
-        snippet = clean_text_block(raw_conditions)
-        
-        # Como los datos se abren en un modal interactivo usando JS, 
-        # guardamos una URL de referencia semántica limpia para el analista.
-        reference_url = (
-            f"https://www.bancontinental.com.py/club-descuentos"
-            f"#modal-{promo_id}"
+        # 1. Metadatos del comercio
+        business_name = clean_text_block(
+            item.get("nombre", item.get("title", "Comercio Innominado"))
         )
 
-        print(
-            f"    [{len(seen_promos)}] Mapping Entity: {business_name[:40]} "
-            f"-> Category: {category_name}"
+        category_obj = item.get("categoria") or item.get("rubro") or {}
+        category_name = "Beneficios Generales"
+        if isinstance(category_obj, dict) and "nombre" in category_obj:
+            category_name = clean_text_block(category_obj["nombre"])
+        elif isinstance(category_obj, str):
+            category_name = clean_text_block(category_obj)
+
+        # 2. Texto de la promoción (lo que se mostraría en el modal)
+        descripcion = clean_text_block(item.get("descripcion") or item.get("description") or "")
+        legales = clean_text_block(item.get("legales") or item.get("condiciones") or "")
+        beneficio = clean_text_block(item.get("beneficio") or item.get("descuento") or "")
+        dias = clean_text_block(item.get("dias") or item.get("vigencia") or "")
+
+        offer_parts = []
+        if beneficio:
+            offer_parts.append(f"Beneficio: {beneficio}")
+        if dias:
+            offer_parts.append(f"Días/Vigencia: {dias}")
+        if descripcion:
+            offer_parts.append(f"Descripción: {descripcion}")
+        offer_text = " | ".join(offer_parts)
+
+        # 3. Deduplicación. The same business can have several offers in the
+        # same category (e.g. "Los jueves" vs "Todos los días"), so the key must
+        # include the offer itself and not only (category, name).
+        source_id = str(item.get("id") or item.get("_id") or "")
+        if source_id:
+            promo_key = ("id", source_id, category_name.lower())
+        else:
+            promo_key = (category_name.lower(), business_name.lower(), fold(offer_text + legales))
+        if promo_key in seen_promos:
+            continue
+        seen_promos.add(promo_key)
+
+        status = "ok" if (offer_text or legales) else "empty_text"
+
+        # Las promos se abren en un modal dentro de la landing: la URL madre es la referencia
+        output_rows.append(
+            build_row(
+                institution=INSTITUTION_NAME,
+                section=category_name,
+                business=business_name,
+                source_url=MAIN_BENEFITS_URL,
+                source_type="api",
+                offer_text=offer_text,
+                terms_text=legales,
+                source_id=source_id,
+                status=status,
+            )
         )
 
-        current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-        output_rows.append({
-            "Institution": INSTITUTION_NAME,
-            "Major Section": category_name,
-            "Business Name": business_name,
-            "PDF URL": reference_url,
-            "Text Snippet (First 1000 Chars)": snippet,
-            "Scraped Date": current_date
-        })
-
-    # -------------------------------------------------------------------------
-    # FASE 3: Exportación final al archivo unificado CSV
-    # -------------------------------------------------------------------------
+    # =========================================================================
+    # Exportación final
+    # =========================================================================
     if output_rows:
-        print(
-            f"\n[*] Committing sanitized data matrix to file "
-            f"system: {CSV_FILENAME}"
-        )
-        fields = [
-            "Institution", 
-            "Major Section", 
-            "Business Name", 
-            "PDF URL", 
-            "Text Snippet (First 1000 Chars)",
-            "Scraped Date"
-        ]
-        
-        with open(
-            CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig'
-        ) as f:
-            writer = csv.DictWriter(f, fieldnames=fields)
-            writer.writeheader()
-            writer.writerows(output_rows)
-            
-        print(
-            f"[✓] Scrape complete! Successfully archived "
-            f"{len(output_rows)} clean records without duplications."
-        )
+        print(f"\n[*] Committing normalized data matrix to file system: {CSV_FILENAME}")
+        write_rows(CSV_FILENAME, output_rows)
+        print_summary(output_rows)
+        print(f"[✓] Scrape complete! {len(output_rows)} records archived.")
     else:
-        print("\n[-] Pipeline closed. Zero entries saved.")
+        print("[X] No entries compiled. Check if the structure of the API endpoint changed.")
+
 
 if __name__ == "__main__":
-    main()
-    
+    run_scraper()

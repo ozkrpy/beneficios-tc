@@ -1,0 +1,670 @@
+[*] Iniciando Web Scraper - Banco Itaú
+[*] Buscando categorías en: https://www.itau.com.py/beneficios2/
+[✓] 32 categorías encontradas.
+
+[1/32] Categoría: Neuland -> https://www.itau.com.py/beneficios2/categoria/60
+   [+] 4 comercios encontrados.
+        [✓] Detalle identificado: b=ids[0], c=ids[1]
+        [✓] FERRETERIA NEULAND
+        [✓] BALANCEADOS NEULAND
+        [✓] Hotel Boquerón
+        [✓] Cooperativa Neuland
+   [=] 4 filas nuevas, 0 duplicados exactos omitidos.
+
+[2/32] Categoría: Verano -> https://www.itau.com.py/beneficios2/categoria/62
+   [+] 13 comercios encontrados.
+        [✓] Syopar
+        [✓] Luminotecnia
+        [✓] Red pro
+        [✓] Record Electric
+        [✓] Pro Riego
+        [✓] Hydromaq
+        [✓] Record Lux
+        [✓] Aqualar
+        [✓] Energia Alternativa
+        [✓] Comagro
+        [✓] My Life S.A
+        [✓] Enersol
+        [✓] Turbo Disel
+   [=] 13 filas nuevas, 0 duplicados exactos omitidos.
+
+[3/32] Categoría: Itaú Personal Bank -> https://www.itau.com.py/beneficios2/categoria/11
+   [+] 70 comercios encontrados.
+   [debug] HTML de la tarjeta:
+<a class="badge badge-pill badge-secondary filtro wicon" href="javascript:" id="AX" onclick="filtrarben('11','AX')">
+ <img alt="logo Amex" src="/Content/beneficios2/images/icon-AMEX.svg"/>
+ <span>
+  AMEX
+ </span>
+</a>
+
+        [✓] Amex
+        [✓] Skechers
+        [✓] Marketplace
+        [✓] Ashley
+        [✓] Shell
+        [✓] Varsovia
+        [✓] Areté
+        [✓] Super Real
+        [✓] PedidosYa
+        [✓] Biggie
+        [✓] Pulsak
+        [✓] Estudio Barcelona
+        [✓] Sanycer Boutique
+        [✓] HELPERS
+        [✓] La Carossa
+        [✓] LA QUESERIA
+        [✓] CASA GIN
+        [✓] Casa Viva
+        [✓] Simmons
+        [✓] KURT
+        [✓] Coquetas legacy
+        [✓] Javi deportes
+        [✓] Rubens
+        [✓] Rajomar
+        [✓] Brave
+        [✓] Unica Moda
+        [✓] Golden Closet
+        [✓] Ñemonde
+        [✓] Siena accesorios
+        [✓] Teranu
+        [✓] Talleyrand
+        [✓] La Maria Restaurante
+        [✓] Maurice
+        [✓] Josephine
+        [✓] Ottoboni
+        [✓] Stock
+        [✓] SuperSeis
+        [✓] Puma
+        [✓] Columbia
+        [✓] Mercato
+        [✓] Armele
+        [✓] Casa Luma
+        [?] Título del detalle ('') no coincide con 'Aphrodite'.
+        [✓] Aphrodite
+        [?] Título del detalle ('') no coincide con 'Loccitane'.
+        [✓] Loccitane
+        [?] Título del detalle ('') no coincide con 'Quineo Warehouse'.
+        [✓] Quineo Warehouse
+        [?] Título del detalle ('') no coincide con 'Optica Vision'.
+        [✓] Optica Vision
+        [?] Título del detalle ('') no coincide con 'El Café de aca'.
+        [✓] El Café de aca
+        [✓] Kafea
+        [?] Título del detalle ('') no coincide con 'TL Sports & Outdoors'.
+        [✓] TL Sports & Outdoors
+        [?] Título del detalle ('') no coincide con 'Henley'.
+        [✓] Henley
+        [✓] TL Home
+        [✓] Hoka
+        [✓] Yute
+        [✓] Xumaq
+        [✓] Gond Wana
+        [✓] Plaza Hogar
+        [✓] Levis
+        [✓] 7 For All
+        [✓] Luminotecnia
+        [✓] Alba Restaurante
+        [✓] Alamo
+        [✓] Heladería Paris
+        [✓] Haagen Dazs
+        [✓] Alma cocina con fuego
+        [✓] Condor
+        [✓] Centro Legrand
+        [✓] Musiu
+        [✓] LA ROCA RESTO
+        [✓] Vida Estetica
+        [✓] Tierra Colorada
+   [=] 70 filas nuevas, 0 duplicados exactos omitidos.
+
+[4/32] Categoría: MasterCard Debit -> https://www.itau.com.py/beneficios2/categoria/22
+   [+] 15 comercios encontrados.
+        [✓] Pizza Hut
+        [✓] Hanna
+        [✓] Starbucks
+        [✓] Juan Valdez
+        [✓] Sushi Pop
+        [✓] Heladería Paris
+        [✓] Il Capo
+        [✓] PEDERZANI
+        [✓] Bellini
+        [✓] Mostaza
+        [✓] Delice de France
+        [✓] Shangri La
+        [✓] El Café de aca
+        [✓] Almacen De Pizzas
+        [✓] KFC
+   [=] 15 filas nuevas, 0 duplicados exactos omitidos.
+
+[5/32] Categoría: Gastronomía -> https://www.itau.com.py/beneficios2/categoria/7
+   [+] 5 comercios encontrados.
+        [✓] El Mundo del Asado
+        [✓] LA QUESERIA
+        [✓] Diablada
+        [✓] El Café de aca
+        [✓] Havanna
+   [=] 5 filas nuevas, 0 duplicados exactos omitidos.
+
+[6/32] Categoría: Supermercados -> https://www.itau.com.py/beneficios2/categoria/13
+   [+] 8 comercios encontrados.
+        [✓] Areté
+        [✓] Biggie
+        [✓] CASA GRUTTER
+        [✓] Super Real
+        [✓] Salones Chortitzer
+        [✓] Delimarket
+        [✓] Stock
+        [✓] SuperSeis
+   [=] 8 filas nuevas, 0 duplicados exactos omitidos.
+
+[7/32] Categoría: Niños -> https://www.itau.com.py/beneficios2/categoria/39
+   [+] 3 comercios encontrados.
+        [✓] AVENTURA PARK
+        [✓] Owoki
+        [✓] Estoy Jugueteria
+   [=] 3 filas nuevas, 0 duplicados exactos omitidos.
+
+[8/32] Categoría: Belleza y Salud -> https://www.itau.com.py/beneficios2/categoria/3
+   [+] 10 comercios encontrados.
+        [✓] Sanatorios y Clinicas
+        [✓] ODONTOS
+        [✓] Punto Farma
+        [✓] Zona Fit
+        [✓] Zona Fit
+        [✓] Punto Farma
+        [✓] SANTO PILATES
+        [✓] CROSS COUNTRY 2026
+        [✓] Asismed
+        [✓] Tippy Toe
+   [=] 10 filas nuevas, 0 duplicados exactos omitidos.
+
+[9/32] Categoría: Tecnología -> https://www.itau.com.py/beneficios2/categoria/14
+   [+] 6 comercios encontrados.
+        [✓] Claro
+        [✓] Tienda Móvil
+        [✓] Tigo
+        [✓] Personal
+        [✓] Gonzalez Gimenez
+        [✓] Hp Store
+   [=] 6 filas nuevas, 0 duplicados exactos omitidos.
+
+[10/32] Categoría: Autoaccesorios -> https://www.itau.com.py/beneficios2/categoria/2
+   [+] 21 comercios encontrados.
+        [✓] FACTORY ONE
+        [✓] Tape Ruvicha
+        [✓] TALLERES
+        [✓] BRAUN AUTOS
+        [✓] Herimarc
+        [✓] Garden
+        [✓] Chacomer
+        [✓] VICAR S.A.
+        [✓] Diesa
+        [✓] 3AM Auto Centro
+        [✓] Mecauto
+        [✓] CPR Autocentro
+        [✓] Cusat
+        [✓] Herimarc
+        [✓] Prestigio - Diesa
+        [✓] Ansa
+        [✓] Centro Del Neumatico
+        [✓] ARB 4X4
+        [✓] GyS Cubiertas
+        [✓] Yhaguy
+        [✓] Toyotoshi
+   [=] 21 filas nuevas, 0 duplicados exactos omitidos.
+
+[11/32] Categoría: Hogar -> https://www.itau.com.py/beneficios2/categoria/8
+   [+] 8 comercios encontrados.
+        [✓] Atlantic Express
+        [✓] Maquicenter
+        [✓] Essen
+        [✓] Corporacion Mercantil
+        [✓] Luminotecnia
+        [✓] Olier
+        [✓] Casa Pro
+        [✓] Luminotecnia
+   [=] 8 filas nuevas, 0 duplicados exactos omitidos.
+
+[12/32] Categoría: Indumentaria -> https://www.itau.com.py/beneficios2/categoria/9
+   [+] 4 comercios encontrados.
+        [✓] Todo Costura
+        [✓] Sallustro Sport
+        [✓] H&M
+        [✓] LAS PEPAS
+   [=] 4 filas nuevas, 0 duplicados exactos omitidos.
+
+[13/32] Categoría: Viaje y Turismo -> https://www.itau.com.py/beneficios2/categoria/17
+   [+] 36 comercios encontrados.
+        [✓] Safe Bag
+        [✓] Go Travel
+        [✓] Ami Tour
+        [✓] Sensitur Viajes
+        [✓] CMP Travel
+        [✓] Maral Turismo
+        [✓] Aventura Viajes
+        [✓] Sevens Travel
+        [✓] Ace Tours
+        [✓] Agyr
+        [✓] Boarding Pass
+        [✓] Aeromar
+        [✓] Alto Vuelo
+        [✓] Almacen De Viajes
+        [✓] Viamar Viajes
+        [✓] Aries Travel
+        [✓] Me Vuelo
+        [✓] Panorama Viajes
+        [✓] Agencias de Viajes
+        [✓] Royal viajes
+        [✓] Palma Travel
+        [✓] Consorcio
+        [✓] Zona De Embarque
+        [✓] Frontur
+        [✓] Smart Travel
+        [✓] Terranova
+        [✓] Origen
+        [✓] Bespoke
+        [✓] Interviajes
+        [✓] Coral Turismo
+        [✓] Volemos.com
+        [✓] Meraki
+        [✓] Universo Turismo
+        [✓] Servitravel
+        [✓] Hoteles
+        [✓] Latam
+   [=] 36 filas nuevas, 0 duplicados exactos omitidos.
+
+[14/32] Categoría: Entretenimiento -> https://www.itau.com.py/beneficios2/categoria/42
+   [+] 1 comercios encontrados.
+        [✓] Cines Itaú
+   [=] 1 filas nuevas, 0 duplicados exactos omitidos.
+
+[15/32] Categoría: Varios -> https://www.itau.com.py/beneficios2/categoria/16
+   [+] 47 comercios encontrados.
+        [✓] Bertoni
+        [✓] Shell
+        [✓] EXA GOETHE
+        [✓] Hering
+        [✓] Bertoni
+        [✓] Primer Martes
+        [✓] Touring y Automóvil Club Paraguayo
+        [✓] BELLA AURORA
+        [✓] CEDIVEP
+        [✓] Condor
+        [✓] FAUSTO CULTURAL
+        [✓] Decodepot
+        [✓] Villandry
+        [✓] Feria Asunción
+        [✓] Nueva Americana
+        [✓] Lomas Padel
+        [✓] Municipalidad de San Bernardino
+        [✓] Municipalidad de Caaguazu
+        [✓] Municipalidad de Hernandarias
+        [✓] Municipalidad de Encarnacion
+        [✓] Municipalidad de Asunción
+        [✓] Municipalidad de Misiones
+        [✓] Municipalidad de Luque
+        [✓] Municipalidad de Lambare
+        [✓] Toni Gie
+        [✓] Almacen de Mascotas
+        [✓] Colegios y Universidades de Py
+        [✓] El Deposito
+        [✓] Casa Corbellani
+        [✓] VGS
+        [✓] American Look
+        [✓] TL Sports & Outdoors
+        [✓] Pampero
+        [✓] Nice
+        [✓] Timberland
+        [✓] Rondina
+        [✓] Indio Termos
+        [✓] Sallustro
+        [✓] Denoir
+        [✓] Patrol
+        [✓] Sport House
+        [✓] Crocs
+        [✓] New Balance
+        [✓] Cat
+        [✓] JOSEPH COIFFURE
+        [✓] Pulsak
+        [✓] Ares
+   [=] 47 filas nuevas, 0 duplicados exactos omitidos.
+
+[16/32] Categoría: American Express -> https://www.itau.com.py/beneficios2/categoria/1
+   [+] 1 comercios encontrados.
+        [✓] Cumple Amex
+   [=] 1 filas nuevas, 0 duplicados exactos omitidos.
+
+[17/32] Categoría: Loma Plata -> https://www.itau.com.py/beneficios2/categoria/59
+   [+] 4 comercios encontrados.
+        [✓] Supermercado Chortitzer
+        [✓] Chortitzer
+        [✓] Chortitzer Veterinaria
+        [✓] RINCON SABROSO
+   [=] 4 filas nuevas, 0 duplicados exactos omitidos.
+
+[18/32] Categoría: Club Centenario -> https://www.itau.com.py/beneficios2/categoria/55
+   [+] 3 comercios encontrados.
+        [✓] Talleyrand
+        [✓] Gastronomía Centenario
+        [✓] Juan Valdez
+   [=] 3 filas nuevas, 0 duplicados exactos omitidos.
+
+[19/32] Categoría: Encarnación -> https://www.itau.com.py/beneficios2/categoria/24
+   [+] 62 comercios encontrados.
+        [✓] Joha Borja Lash
+        [✓] Javi deportes
+        [✓] Rubens
+        [✓] Cindy Lingieri
+        [✓] Melba Shoes
+        [✓] Brave
+        [✓] Golden Closet
+        [✓] Ñemonde
+        [✓] Belezas Fit
+        [✓] PC House
+        [✓] Fashion Calzados
+        [✓] Alejandro Benitez
+        [✓] Sweet Store
+        [✓] PARANA CALZADOS
+        [✓] Deport Center
+        [✓] Busca Pies
+        [✓] Estilo Sport Shop
+        [✓] Dilara Boutique
+        [✓] AURA BEAUTY STUDIO
+        [✓] Cardon
+        [✓] Tiari
+        [✓] Jakare la Tienda
+        [✓] LA GUARANIA
+        [✓] FUSION PIZZA & TERRAZA
+        [✓] Sun rooftop
+        [✓] FUSION ALTITUD
+        [✓] Ñande Gourmet
+        [✓] Matalas
+        [✓] BROTZEIT
+        [✓] La Sandwichería
+        [✓] Galaxia Pizzeria
+        [✓] Akira Sushi
+        [✓] BEZETA
+        [✓] Carmelitas Spa
+        [✓] Doxamed
+        [✓] Carol
+        [✓] Jugueteria me encanta
+        [✓] NICOLE NOVEDADES
+        [✓] Creser Jugando
+        [✓] Tres Chic
+        [✓] Rulo Sport
+        [✓] Le Chic
+        [✓] Dejando Huellas
+        [✓] Confort
+        [✓] OPTICA ITAPUA
+        [✓] Doxamed
+        [✓] Casa Bakunovich
+        [✓] Cachetitos
+        [✓] Patriduar Moda Infantil
+        [✓] Star Kids
+        [✓] Siena accesorios
+        [✓] Rajomar
+        [✓] Ulaula Kids
+        [✓] Unica Moda
+        [✓] Sur Optica
+        [✓] Dudalina
+        [✓] Benditta Style For Men
+        [✓] Benditta Collection
+        [✓] AguaVista
+        [✓] MANSION DESIGN
+        [✓] Vic Muebles
+        [✓] Dela Rosa
+   [=] 62 filas nuevas, 0 duplicados exactos omitidos.
+
+[20/32] Categoría: Ciudad del Este -> https://www.itau.com.py/beneficios2/categoria/23
+   [+] 11 comercios encontrados.
+        [✓] Olier
+        [✓] Tecnholar
+        [✓] Casa Interiores
+        [✓] Ideal Muebles
+        [✓] Vivare Decor
+        [✓] NOVEDADES CRISTIAN
+        [✓] Paradise - Colchones & Muebles
+        [✓] Innovalar
+        [✓] RIO PARANA OCACIONES S.A
+        [✓] Salemma
+        [✓] Carol
+   [=] 11 filas nuevas, 0 duplicados exactos omitidos.
+
+[21/32] Categoría: Coronel Oviedo -> https://www.itau.com.py/beneficios2/categoria/25
+   [+] 8 comercios encontrados.
+        [✓] Ajos la tienda
+        [✓] Brave
+        [✓] Betta
+        [✓] American Clothes
+        [✓] Impacto Modas
+        [✓] La tienda de Rosita
+        [✓] JD ELECTRODOMESTICOS
+        [✓] RODRIGUEZ GRAD
+   [=] 8 filas nuevas, 0 duplicados exactos omitidos.
+
+[22/32] Categoría: Villarrica -> https://www.itau.com.py/beneficios2/categoria/31
+   [+] 16 comercios encontrados.
+        [✓] Todocenter
+        [✓] NAPOLES
+        [✓] Fio y Gio
+        [✓] Alpha sports
+        [✓] Padel Store
+        [✓] San pedro
+        [✓] Stay Fresh
+        [✓] Todocenter
+        [✓] Pigmento cosmeticos
+        [✓] Brave
+        [✓] Euphoria Kids
+        [✓] Euphoria VCA
+        [✓] EUPHORIA
+        [✓] UG Hogar
+        [✓] Jakare la Tienda
+        [✓] Valerie
+   [=] 16 filas nuevas, 0 duplicados exactos omitidos.
+
+[23/32] Categoría: Santa Rita -> https://www.itau.com.py/beneficios2/categoria/29
+   [+] 12 comercios encontrados.
+        [✓] Boi de Ouro
+        [✓] CARVAO E LEÑA
+        [✓] Casteletto
+        [✓] Supermercado Primavera
+        [✓] Nuñez
+        [✓] Refrinar
+        [✓] Roperia Naldo
+        [✓] Baratão Presentes
+        [✓] A3
+        [✓] MOM & BABY SHOP
+        [✓] ZIMMER
+        [✓] Fox Regalos
+   [=] 12 filas nuevas, 0 duplicados exactos omitidos.
+
+[24/32] Categoría: Concepción -> https://www.itau.com.py/beneficios2/categoria/28
+   [+] 17 comercios encontrados.
+        [✓] La Tule
+        [✓] ColArte
+        [✓] Diamore
+        [✓] ZUKHA
+        [✓] ZUKHA KIDS
+        [✓] COMERCIAL BABILONIA
+        [✓] Area Top Multimarcas
+        [✓] Algo Distinto Boutique
+        [✓] Monita
+        [✓] Sartori Indumentaria
+        [✓] ATENEA COOL
+        [✓] Santa Catalina
+        [✓] El Ferretero Comercial
+        [✓] La Tule
+        [✓] Yasy
+        [✓] IRIGOYEN PARRILLA
+        [✓] DISTRIBUIDORA EL RANCHO
+   [=] 17 filas nuevas, 0 duplicados exactos omitidos.
+
+[25/32] Categoría: Caaguazú -> https://www.itau.com.py/beneficios2/categoria/26
+   [+] 10 comercios encontrados.
+        [✓] Kyrios Caaguazu
+        [✓] Flor y Flor
+        [✓] Alborada
+        [✓] Premier Sports
+        [✓] Jack Sport
+        [✓] Brave
+        [✓] Royal Comercial
+        [✓] A Punto Food Park
+        [✓] CAVAS
+        [✓] Tiento Multimarcas
+   [=] 10 filas nuevas, 0 duplicados exactos omitidos.
+
+[26/32] Categoría: Filadelfia -> https://www.itau.com.py/beneficios2/categoria/27
+   [+] 4 comercios encontrados.
+        [✓] FERNHEIM
+        [✓] FERNHEIM
+        [✓] Supermercado Fernheim
+   [=] 3 filas nuevas, 1 duplicados exactos omitidos.
+       Omitidos: FERNHEIM
+
+[27/32] Categoría: Ayolas -> https://www.itau.com.py/beneficios2/categoria/46
+   [+] 4 comercios encontrados.
+        [✓] Coco Fit
+        [✓] ROPERIA DANY
+        [✓] Piki Tecnologia
+        [✓] San Blas
+   [=] 4 filas nuevas, 0 duplicados exactos omitidos.
+
+[28/32] Categoría: Katuete -> https://www.itau.com.py/beneficios2/categoria/30
+   [+] 7 comercios encontrados.
+        [✓] Supermercado Pluma
+        [✓] Multipel
+        [✓] ABRAKADABRA
+        [✓] SOFIA COSMETICOS
+        [✓] Multi Optica
+        [✓] Morena Rose
+        [✓] Tomatino
+   [=] 7 filas nuevas, 0 duplicados exactos omitidos.
+
+[29/32] Categoría: Caaguazú -> https://www.itau.com.py/beneficios2/categoria/53
+   [+] 1 comercios encontrados.
+        [✓] Alternativa
+   [=] 1 filas nuevas, 0 duplicados exactos omitidos.
+
+[30/32] Categoría: Teatro -> https://www.itau.com.py/beneficios2/categoria/50
+   [+] 1 comercios encontrados.
+        [✓] PASSLINE
+   [=] 1 filas nuevas, 0 duplicados exactos omitidos.
+
+[31/32] Categoría: Shopping Mariscal -> https://www.itau.com.py/beneficios2/categoria/58
+   [+] 45 comercios encontrados.
+        [✓] Sport House
+        [✓] American Look
+        [✓] Pipol Watch
+        [✓] Denoir
+        [✓] Maestro
+        [✓] Casa Maria
+        [✓] Skechers
+        [✓] Entre Hilos
+        [✓] TL Sports & Outdoors
+        [✓] Quineo Warehouse
+        [✓] Aeropostale
+        [✓] Moss
+        [✓] Brooksfield
+        [✓] Match
+        [✓] Armele
+        [✓] Champs Elysees
+        [✓] Indio Termos
+        [✓] New Balance
+        [✓] Nice
+        [✓] Aldo
+        [✓] Gap
+        [✓] PRUNE
+        [✓] Optica Carron
+        [✓] Fuschia
+        [✓] Optica Vision
+        [✓] Hope
+        [✓] Patrol
+        [✓] Eneache
+        [✓] Puma
+        [✓] EurekaKids
+        [✓] Timberland
+        [✓] Outdoors
+        [✓] Under Armour
+        [✓] Crocs
+        [✓] Odette
+        [✓] Totto
+        [✓] Cat
+        [✓] Pandora
+        [✓] Hering
+        [✓] Parfois
+        [✓] Aldo
+        [✓] Pilar
+        [✓] Gap
+        [✓] Veronica Torres
+   [=] 44 filas nuevas, 1 duplicados exactos omitidos.
+       Omitidos: TL Sports & Outdoors
+
+[32/32] Categoría: últimos días oferta especial Tenes 15% de ahorro mas 5% pagando con GPAY y APPLE PAY y hasta 6 cuotas sin intereses -> https://www.itau.com.py/beneficios2/categoria/0
+   [+] 70 comercios encontrados.
+        [✓] Bertoni
+        [✓] Biggie
+        [✓] Hering
+        [✓] Bertoni
+        [✓] Primer Martes
+        [✓] Sport House
+        [✓] American Look
+        [✓] Pipol Watch
+        [✓] Denoir
+        [✓] Maestro
+        [✓] Casa Maria
+        [✓] Skechers
+        [✓] Entre Hilos
+        [✓] TL Sports & Outdoors
+        [✓] Quineo Warehouse
+        [✓] Aeropostale
+        [✓] Moss
+        [✓] Brooksfield
+        [✓] Match
+        [✓] Armele
+        [✓] Champs Elysees
+        [✓] Indio Termos
+        [✓] New Balance
+        [✓] Nice
+        [✓] Aldo
+        [✓] Gap
+        [✓] PRUNE
+        [✓] Optica Carron
+        [✓] Fuschia
+        [✓] Optica Vision
+        [✓] Hope
+        [✓] Patrol
+        [✓] Eneache
+        [✓] Puma
+        [✓] EurekaKids
+        [✓] Timberland
+        [✓] Outdoors
+        [✓] Under Armour
+        [✓] Crocs
+        [✓] Odette
+        [✓] Totto
+        [✓] Cat
+        [✓] Pandora
+        [✓] Parfois
+        [✓] Aldo
+        [✓] Pilar
+        [✓] Gap
+        [✓] Biggie
+        [✓] Veronica Torres
+        [✓] Tippy Toe
+        [✓] VGS
+        [✓] Pampero
+        [✓] Rondina
+        [✓] Sallustro
+        [✓] JOSEPH COIFFURE
+        [✓] Pulsak
+        [✓] Ares
+   [=] 57 filas nuevas, 13 duplicados exactos omitidos.
+       Omitidos: TL Sports & Outdoors, Hering, American Look, TL Sports & Outdoors, Nice, Timberland, Indio Termos, Denoir, Patrol, Sport House, Crocs, New Balance, Cat
+
+[*] Exportando 512 filas a: csv-itau_promociones.csv
+
+[i] Data quality:
+    Day scope: daily 3, specific 353, unspecified 156
+    Valid Until found: 502/512 | rows with scrape issues: 3
+[✓] Proceso finalizado exitosamente.
+[i] Con detalle: 509 | Sin detalle (solo texto de la tarjeta): 3

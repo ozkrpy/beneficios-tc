@@ -1,24 +1,32 @@
-import os
 import io
-import re
-import csv
-import time
 import logging
+import os
+import re
+import time
+from urllib.parse import unquote, urljoin
+
+import pypdf
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin, unquote
-import pypdf
-from datetime import datetime
+
+from promo_common import (
+    ANALYSIS_TEXT_MAX,
+    build_row,
+    print_summary,
+    split_offer_terms,
+    write_rows,
+)
 
 # Silence pypdf console warnings so they don't trip the orchestrator
-logging.getLogger("pypdf").setLevel(logging.ERROR) 
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 # Configuration
 BASE_URL = "https://www.bancobasa.com.py"
 START_URL = f"{BASE_URL}/promociones-personas"
 CSV_FILENAME = "csv-basa_promociones.csv"
-REQUEST_DELAY = 5.0  # Politeness delay between PDF downloads
+REQUEST_DELAY = 2.0  # Politeness delay between PDF downloads
 INSTITUTION_NAME = "Banco Basa"
+SECTION_NAME = "Promociones Personas"
 
 HEADERS = {
     "User-Agent": (
@@ -28,32 +36,33 @@ HEADERS = {
     )
 }
 
-def extract_pdf_snippet(pdf_bytes, max_chars=500):
-    """Extracts raw text from the PDF and returns a clean snippet."""
+
+def extract_pdf_text(pdf_bytes, max_chars=ANALYSIS_TEXT_MAX):
+    """
+    Extracts the text of the PDF (up to max_chars) for analysis.
+    Returns (text, status). The text is NOT shortened to the stored size here:
+    days, validity and benefits are read from all of it first.
+    """
     try:
-        pdf_file = io.BytesIO(pdf_bytes)
-        # Added strict=False to handle malformed bank PDFs gracefully
-        reader = pypdf.PdfReader(pdf_file, strict=False)
-        
+        # strict=False handles malformed bank PDFs gracefully
+        reader = pypdf.PdfReader(io.BytesIO(pdf_bytes), strict=False)
+
         full_text = ""
         for page in reader.pages:
             page_text = page.extract_text()
             if page_text:
                 full_text += page_text + " "
-            # Stop early if we already have plenty of text to save memory
-            if len(full_text) >= max_chars * 2:
+            if len(full_text) >= max_chars:
                 break
-                
-        # Clean up text formatting: replace whitespace with a single space
-        cleaned_text = re.sub(r'\s+', ' ', full_text).strip()
-        
+
+        cleaned_text = re.sub(r"\s+", " ", full_text).strip()
         if not cleaned_text:
-            return "[Empty text layer - This might be a scanned image PDF]"
-            
-        return cleaned_text[:max_chars]
+            return "", "empty_text (possibly a scanned image PDF)"
+        return cleaned_text[:max_chars], "ok"
 
     except Exception as e:
-        return f"[Error parsing PDF text: {str(e)}]"
+        return "", f"error: parsing PDF text: {e}"
+
 
 def main():
     print(f"[*] Fetching target index page: {START_URL}")
@@ -64,139 +73,109 @@ def main():
         print(f"[-] Failed to access the website: {e}")
         return
 
-    soup = BeautifulSoup(response.text, 'html.parser')
-    
-    # Locate all structural link containers across the layout
-    all_links = soup.find_all('a', href=True)
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    all_links = soup.find_all("a", href=True)
     pdf_promotions = []
+    seen_urls = set()
 
     print("[*] Parsing HTML elements for promo metadata...")
     for link in all_links:
-        href = link['href']
-        if '.pdf' in href.lower():
-            # Extract name specifically inside <div class="promo-name">
-            name_div = link.find('div', class_='promo-name')
-            
-            if name_div:
-                promo_name = name_div.get_text(strip=True)
+        href = link["href"]
+        if ".pdf" not in href.lower():
+            continue
+
+        # Name inside <div class="promo-name">
+        name_div = link.find("div", class_="promo-name")
+        if name_div:
+            promo_name = name_div.get_text(strip=True)
+        else:
+            parent_container = link.find_parent()
+            name_div_fallback = (
+                parent_container.find("div", class_="promo-name")
+                if parent_container
+                else None
+            )
+            if name_div_fallback:
+                promo_name = name_div_fallback.get_text(strip=True)
             else:
-                # Fallback to structural sibling elements if container is missing
-                parent_container = link.find_parent()
-                name_div_fallback = (
-                    parent_container.find('div', class_='promo-name') 
-                    if parent_container else None
-                )
-                if name_div_fallback:
-                    promo_name = name_div_fallback.get_text(strip=True)
-                else:
-                    base_name = os.path.basename(unquote(href))
-                    promo_name = os.path.splitext(base_name)[0]
+                base_name = os.path.basename(unquote(href))
+                promo_name = os.path.splitext(base_name)[0]
 
-            full_pdf_url = urljoin(BASE_URL, href)
-            
-            # Avoid duplicating cards if they show up multiple times
-            if not any(item['pdf_url'] == full_pdf_url for item in pdf_promotions):
-                pdf_promotions.append({
-                    'name': promo_name,
-                    'pdf_url': full_pdf_url
-                })
+        full_pdf_url = urljoin(BASE_URL, href)
 
-    total_found = len(pdf_promotions)
-    print(
-        f"[*] Successfully identified {total_found} "
-        f"total unique promo links."
-    )
-    
-    active_queue = pdf_promotions
-    print(
-        f"[*] Unlimited run active: Processing all "
-        f"{len(active_queue)} discovered targets.\n"
-    )
-    
+        # Avoid duplicating cards if they show up multiple times
+        if full_pdf_url in seen_urls:
+            continue
+        seen_urls.add(full_pdf_url)
+        pdf_promotions.append({"name": promo_name, "pdf_url": full_pdf_url})
+
+    print(f"[*] Successfully identified {len(pdf_promotions)} total unique promo links.")
+    print(f"[*] Unlimited run active: Processing all {len(pdf_promotions)} discovered targets.\n")
+
     output_rows = []
-    
-    # Initialize a persistent session to look more like a real browser
+
+    # Persistent session to look more like a real browser
     session = requests.Session()
     session.headers.update(HEADERS)
 
-    for index, promo in enumerate(active_queue, start=1):
-        print(
-            f"[{index}/{len(active_queue)}] Downloading & "
-            f"extracting text: {promo['name']}"
-        )
-        
-        text_snippet = ""
+    for index, promo in enumerate(pdf_promotions, start=1):
+        print(f"[{index}/{len(pdf_promotions)}] Downloading & extracting text: {promo['name']}")
+
+        text, status = "", "ok"
         max_retries = 3
-        
+
         for attempt in range(max_retries):
             try:
-                # Use session.get instead of requests.get
-                pdf_response = session.get(
-                    promo['pdf_url'], timeout=20
-                )
+                pdf_response = session.get(promo["pdf_url"], timeout=20)
                 pdf_response.raise_for_status()
-                
-                content_type = pdf_response.headers.get('Content-Type', '').lower()
-                
-                if 'application/pdf' not in content_type:
-                    text_snippet = f"[Skipped: URL returned {content_type} instead of a PDF]"
+
+                content_type = pdf_response.headers.get("Content-Type", "").lower()
+                if "application/pdf" not in content_type:
+                    status = f"skipped: URL returned {content_type or 'unknown type'} instead of a PDF"
                 else:
-                    # Get the raw text snapshot block safely
-                    text_snippet = extract_pdf_snippet(
-                        pdf_response.content, max_chars=500
-                    )
-                
-                break # Success! Break out of the retry loop.
-                
+                    text, status = extract_pdf_text(pdf_response.content)
+                break  # Success: leave the retry loop
+
             except requests.exceptions.ConnectionError:
-                print(f"   [-] Connection dropped. Retrying ({attempt + 1}/{max_retries}) in 10s...")
-                time.sleep(10) # Wait 10 seconds before knocking on the door again
-                if attempt == max_retries - 1:
-                    text_snippet = "[Network Error: Connection forcibly closed by host after retries]"
-                    
+                status = "error: connection closed by host after retries"
+                if attempt < max_retries - 1:
+                    print(f"   [-] Connection dropped. Retrying ({attempt + 1}/{max_retries}) in 10s...")
+                    time.sleep(10)
+
             except Exception as e:
                 print(f"   [-] Download error: {e}")
-                text_snippet = f"[Download Error: {str(e)}]"
-                break # Break on other non-connection errors
-        
-        current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                status = f"error: download failed: {e}"
+                break  # non-connection errors are not retried
 
-        output_rows.append({
-            "Institution": INSTITUTION_NAME,
-            "Major Section": "Promociones Personas",
-            "Promo Name": promo['name'],
-            "PDF URL": promo['pdf_url'],
-            "Text Snippet (First 500 Chars)": text_snippet,
-            "Scraped Date": current_date
-        })
-        
+        offer_text, terms_text = split_offer_terms(text) if text else ("", "")
+
+        output_rows.append(
+            build_row(
+                institution=INSTITUTION_NAME,
+                section=SECTION_NAME,
+                business=promo["name"],
+                source_url=promo["pdf_url"],
+                source_type="pdf",
+                offer_text=offer_text,
+                terms_text=terms_text,
+                source_id=promo["pdf_url"],
+                status=status,
+            )
+        )
+
         # Rate-limiting cushion
-        if index < len(active_queue):
+        if index < len(pdf_promotions):
             time.sleep(REQUEST_DELAY)
 
-    # Output to clean simplified spreadsheet
     if output_rows:
-        print(
-            f"\n[*] Exporting flat dataset array to: "
-            f"{CSV_FILENAME}"
-        )
-        fields = [
-            "Institution", 
-            "Major Section", 
-            "Promo Name", 
-            "PDF URL", 
-            "Text Snippet (First 500 Chars)",
-            "Scraped Date"
-        ]
-        
-        with open(
-            CSV_FILENAME, mode='w', newline='', encoding='utf-8-sig'
-        ) as output_file:
-            writer = csv.DictWriter(output_file, fieldnames=fields)
-            writer.writeheader()
-            writer.writerows(output_rows)
-            
+        print(f"\n[*] Exporting normalized dataset to: {CSV_FILENAME}")
+        write_rows(CSV_FILENAME, output_rows)
+        print_summary(output_rows)
         print("[✓] Finished successfully! Output file is ready.")
+    else:
+        print("[-] No rows to export.")
+
 
 if __name__ == "__main__":
     main()

@@ -147,3 +147,6 @@ python.exe .\carga_masiva_clientes.py .\data-clientes.csv
 python.exe .\carga_masiva_proveedores.py .\data-proveedores.csv                                                                                        
 python.exe .\carga_masiva_feriados.py                                                                                                                  
 python.exe .\carga_masiva_detalles_ubicaciones.py   
+
+https://www.ueno.com.py/beneficio-byc/jul2026/primera-compra/
+https://www.ueno.com.py/beneficio-byc/ene2026/jubilados-td/
