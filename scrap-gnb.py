@@ -52,11 +52,20 @@ SECTIONS = [
     ("Cuotas sin intereses", r"cuotas\s*sin\s*inter"),
 ]
 
-HEADLESS = True          # set False to watch the browser work
+HEADLESS = False         # a visible window is far less likely to be blocked than headless mode
+BROWSER_CHANNEL = "chrome"   # use the Chrome installed on this PC ("" = Playwright's bundled Chromium)
+TILE_WAIT_MS = 20000     # how long to wait for the 3 main tiles to appear on the home page
+
+# Direct URLs of the main parts, when known. A part with no URL here is reached by
+# clicking its tile (or by finding its link on the home page).
+SECTION_URLS = {
+    "Todas": f"{BASE_URL}/v2/beneficios/categorias",
+}
 SKIP_EXPIRED = True      # "current promotions" only: drop offers whose end date has passed
 FETCH_DETAILS = True     # open each business' detail page (.../v2/beneficios/categorias/<id>) for its full conditions
 FETCH_PDFS = True        # read the "bases y condiciones" PDF of each benefit (validity, days, terms)
 DETAIL_URL_TEMPLATE = BASE_URL + "/v2/beneficios/categorias/{id}"
+DETAIL_WAIT_MS = 5000    # max wait for a detail page's data to arrive
 DETAIL_TEXT_MAX = 3000   # characters of rendered detail-page text kept as a fallback for the terms
 
 MAX_ROUNDS = 80          # max scroll / "load more" rounds per section
@@ -287,6 +296,29 @@ class Capture:
         self.dom_links = {}                               # section -> [{href, text}] of detail links
         self.detail_id = None                             # set while a detail page is being loaded
         self.detail_raw = None                            # JSON of that detail page
+        self.all_calls = []                               # every xhr/fetch/document response
+        self.problems = []                                # console errors, page errors, failed requests
+
+    def on_any_response(self, response):
+        try:
+            rtype = response.request.resource_type
+            if rtype in ("xhr", "fetch", "document") and len(self.all_calls) < 1500:
+                self.all_calls.append((self.section or "-", response.status, rtype,
+                                       response.headers.get("content-type", ""), response.url))
+        except Exception:
+            pass
+
+    def on_console(self, message):
+        if message.type == "error" and len(self.problems) < 100:
+            self.problems.append(f"console error: {message.text[:200]}")
+
+    def on_page_error(self, error):
+        if len(self.problems) < 100:
+            self.problems.append(f"page error: {str(error)[:200]}")
+
+    def on_request_failed(self, request):
+        if len(self.problems) < 100:
+            self.problems.append(f"request failed: {request.url[:160]} ({request.failure})")
 
     def on_response(self, response):
         try:
@@ -329,6 +361,13 @@ SCROLL_JS = """
 }
 """
 
+ALL_LINKS_JS = """
+() => Array.from(document.querySelectorAll('a[href], [routerlink], [ng-reflect-router-link]')).map(a => ({
+  href: a.getAttribute('href') || a.getAttribute('routerlink') || a.getAttribute('ng-reflect-router-link') || '',
+  text: ((a.innerText || '') + ' ' + Array.from(a.querySelectorAll('img')).map(i => i.alt || '').join(' ')).trim()
+}))
+"""
+
 DETAIL_LINKS_JS = """
 () => Array.from(document.querySelectorAll('a[href*="/categorias/"]'))
   .map(a => ({href: a.getAttribute('href'), text: a.innerText.trim()}))
@@ -342,15 +381,92 @@ DOM_CARDS_JS = """
 """
 
 
+def settle(page, quiet_ms=6000):
+    """
+    Gives the page time to render. This site keeps making background calls and
+    never goes network-idle, so idleness is only a bonus (capped), never required.
+    """
+    try:
+        page.wait_for_load_state("networkidle", timeout=quiet_ms)
+    except Exception:
+        pass
+    page.wait_for_timeout(1000)
+
+
+def goto(page, url, timeout=45000, quiet_ms=6000):
+    """Navigate and carry on even if the page does not finish loading cleanly."""
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=timeout)
+    except Exception as e:
+        print(f"    [!] Navigation to {url} did not finish cleanly "
+              f"({type(e).__name__}); continuing with what loaded.")
+    if quiet_ms:
+        settle(page, quiet_ms)
+
+
 def find_tile(page, pattern):
+    """Looks for the tile in the page and in every iframe."""
     rx = re.compile(pattern, re.I)
-    for locator in (page.get_by_role("link", name=rx), page.get_by_text(rx)):
-        try:
-            if locator.count() > 0:
-                return locator.first
-        except Exception:
-            continue
+    for frame in page.frames:
+        for locator in (frame.get_by_role("link", name=rx), frame.get_by_text(rx)):
+            try:
+                if locator.count() > 0:
+                    return locator.first
+            except Exception:
+                continue
     return None
+
+
+def wait_for_tile(page, pattern):
+    waited = 0
+    while waited < TILE_WAIT_MS:
+        tile = find_tile(page, pattern)
+        if tile is not None:
+            return tile
+        page.wait_for_timeout(500)
+        waited += 500
+    return None
+
+
+def find_section_link(page, pattern):
+    """Fallback: a link on the home page whose text, image alt or URL matches the section."""
+    rx = re.compile(pattern.strip("^$").replace(r"\s*$", "").replace(r"^\s*", ""), re.I)
+    try:
+        links = page.evaluate(ALL_LINKS_JS)
+    except Exception:
+        return None
+    for link in links:
+        href = (link.get("href") or "").strip()
+        if href and not href.startswith(("#", "javascript:")) and (rx.search(link.get("text", "")) or rx.search(href)):
+            return urljoin(START_URL, href)
+    return None
+
+
+def snapshot_page(page, tag):
+    """Screenshot + HTML + links of the current page, to see what the browser really got."""
+    os.makedirs(DEBUG_DIR, exist_ok=True)
+    base = os.path.join(DEBUG_DIR, tag)
+    try:
+        page.screenshot(path=base + ".png", full_page=True)
+    except Exception as e:
+        print(f"    [i] screenshot failed: {e}")
+    try:
+        with open(base + ".html", "w", encoding="utf-8") as f:
+            f.write(page.content())
+    except Exception:
+        pass
+    try:
+        links = page.evaluate(ALL_LINKS_JS)
+        with open(base + "_links.txt", "w", encoding="utf-8") as f:
+            for link in links[:400]:
+                f.write(f"{link.get('href')}\t{link.get('text', '')[:80]!r}\n")
+    except Exception:
+        links = []
+    try:
+        text = re.sub(r"\s+", " ", page.inner_text("body")).strip()[:300]
+    except Exception:
+        text = ""
+    print(f"    [i] Snapshot saved as {DEBUG_DIR}/{tag}.*  ({len(links)} links). Visible text: {text!r}")
 
 
 def click_if_visible(locator):
@@ -383,34 +499,61 @@ def load_everything(page, capture, section):
     return last
 
 
+def crawl_section(page, capture, name, pattern, section_urls, first_visit):
+    """Loads one main part of the site. Returns True once the home page has been diagnosed."""
+    capture.section = None
+    direct = SECTION_URLS.get(name)
+    tile, target = None, direct
+
+    if not direct or first_visit:
+        goto(page, START_URL)
+        if first_visit:
+            snapshot_page(page, "home")
+        if not direct:
+            tile = wait_for_tile(page, pattern)
+            if tile is None:
+                target = find_section_link(page, pattern)
+
+    if not (direct or tile or target):
+        print(f"    [!] Could not find '{name}' on {START_URL} (no tile, no link). "
+              f"See {DEBUG_DIR}/home.png and home_links.txt; or set its URL in SECTION_URLS.")
+        return
+
+    capture.section = name
+    if tile is not None:
+        tile.click()
+        settle(page)
+    else:
+        goto(page, target)
+    page.wait_for_timeout(WAIT_MS)
+    section_urls[name] = page.url
+    print(f"    -> {page.url}")
+
+    total = load_everything(page, capture, name)
+    print(f"    [✓] {total} benefits captured from the API")
+    capture.dom_links[name] = page.evaluate(DETAIL_LINKS_JS)
+
+    if not capture.items[name]:
+        snapshot_page(page, "section_" + kfold(name).replace(" ", "_"))
+        cards = page.evaluate(DOM_CARDS_JS)
+        capture.dom_cards[name] = cards
+        print(f"    [!] No API data captured; DOM fallback found {len(cards)} cards.")
+
+
 def crawl(page, capture):
     section_urls = {}
+    first_visit = True
     for name, pattern in SECTIONS:
         print(f"\n[*] Section: {name}")
-        capture.section = None
-        page.goto(START_URL, wait_until="networkidle", timeout=60000)
-        page.wait_for_timeout(1500)
-
-        tile = find_tile(page, pattern)
-        if tile is None:
-            print(f"    [!] Tile '{name}' not found on {START_URL}; skipped.")
-            continue
-
-        capture.section = name
-        tile.click()
-        page.wait_for_load_state("networkidle")
-        page.wait_for_timeout(WAIT_MS)
-        section_urls[name] = page.url
-        print(f"    -> {page.url}")
-
-        total = load_everything(page, capture, name)
-        print(f"    [✓] {total} benefits captured from the API")
-        capture.dom_links[name] = page.evaluate(DETAIL_LINKS_JS)
-
-        if not capture.items[name]:
-            cards = page.evaluate(DOM_CARDS_JS)
-            capture.dom_cards[name] = cards
-            print(f"    [!] No API data captured; DOM fallback found {len(cards)} cards.")
+        try:
+            crawl_section(page, capture, name, pattern, section_urls, first_visit)
+        except Exception as e:
+            print(f"    [!] Section '{name}' failed: {type(e).__name__}: {str(e)[:200]}")
+            try:
+                snapshot_page(page, "error_" + kfold(name).replace(" ", "_"))
+            except Exception:
+                pass
+        first_visit = False
         capture.section = None
     return section_urls
 
@@ -476,8 +619,19 @@ def fetch_detail(page, capture, detail_id, name):
     capture.detail_id, capture.detail_raw = str(detail_id), None
     result = {"raw": None, "text": "", "pdfs": [], "status": "ok", "url": url}
     try:
-        page.goto(url, wait_until="networkidle", timeout=45000)
-        page.wait_for_timeout(700)
+        goto(page, url, timeout=30000, quiet_ms=0)
+        waited = 0
+        while waited < DETAIL_WAIT_MS:        # stop as soon as the data or the business name shows up
+            page.wait_for_timeout(300)
+            waited += 300
+            if capture.detail_raw is not None:
+                break
+            try:
+                if name and kfold(name).strip() in kfold(page.inner_text("body")):
+                    break
+            except Exception:
+                pass
+        page.wait_for_timeout(500)
         body = page.inner_text("body")
         hrefs = page.eval_on_selector_all(
             'a[href*=".pdf"]', "els => els.map(e => e.getAttribute('href'))")
@@ -551,6 +705,15 @@ def build_rows(page, context, capture, section_urls):
         terms_text, status = info["terms"], "ok"
         pdfs = list(dict.fromkeys(info["pdfs"] + (detail["pdfs"] if detail else [])))
 
+        # Section fallback: a benefit labelled "Días GNB" / "Cuotas sin intereses" in its own
+        # JSON belongs to that part even if its tile could not be opened
+        label_text = " ".join(p for p in info["offer_parts"] if p.startswith("Etiqueta:"))
+        for section_name, section_pattern in SECTIONS[1:]:
+            if section_name not in entry["sections"] and re.search(section_pattern, label_text, re.I):
+                entry["sections"].append(section_name)
+        order = [n for n, _ in SECTIONS]
+        entry["sections"].sort(key=order.index)
+
         # 2. "Bases y condiciones" PDF
         if FETCH_PDFS and pdfs and context is not None:
             pdf_text, pdf_status = fetch_pdf_text(context, pdfs[0], pdf_cache)
@@ -599,15 +762,22 @@ def build_rows(page, context, capture, section_urls):
 def write_debug(capture):
     os.makedirs(DEBUG_DIR, exist_ok=True)
     with open(os.path.join(DEBUG_DIR, "api_calls.txt"), "w", encoding="utf-8") as f:
+        f.write("=== JSON responses recognised by the scraper ===\n")
         for section, status, kind, url, keys in capture.calls:
             f.write(f"[{section}] {status} {kind:<10} {url}   keys={keys}\n")
+        f.write("\n=== ALL xhr / fetch / document responses ===\n")
+        for section, status, rtype, ctype, url in capture.all_calls:
+            f.write(f"[{section}] {status} {rtype:<8} {ctype[:30]:<30} {url}\n")
+        f.write("\n=== Console errors / page errors / failed requests ===\n")
+        for problem in capture.problems:
+            f.write(problem + "\n")
     for name, _ in SECTIONS:
         sample = list(capture.items[name].values())[:5]
         if sample:
             path = os.path.join(DEBUG_DIR, f"sample_{kfold(name).replace(' ', '_')}.json")
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(sample, f, ensure_ascii=False, indent=2)
-    print(f"[i] Debug files written to {DEBUG_DIR}/ (api_calls.txt + sample_*.json)")
+    print(f"[i] Debug files written to {DEBUG_DIR}/ (api_calls.txt, home.png, sample_*.json)")
 
 
 # --- Main ------------------------------------------------------------------------------
@@ -621,21 +791,40 @@ def main():
     capture = Capture()
     rows = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=HEADLESS)
+        launch_args = ["--disable-blink-features=AutomationControlled"]
+        try:
+            if BROWSER_CHANNEL:
+                browser = p.chromium.launch(channel=BROWSER_CHANNEL, headless=HEADLESS, args=launch_args)
+            else:
+                browser = p.chromium.launch(headless=HEADLESS, args=launch_args)
+        except Exception as e:
+            print(f"[!] Could not start '{BROWSER_CHANNEL}' ({str(e)[:120]}); using Playwright's Chromium.")
+            browser = p.chromium.launch(headless=HEADLESS, args=launch_args)
         context = browser.new_context(locale="es-PY", viewport={"width": 1366, "height": 900})
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         page = context.new_page()
         page.on("response", capture.on_response)
+        page.on("response", capture.on_any_response)
+        page.on("console", capture.on_console)
+        page.on("pageerror", capture.on_page_error)
+        page.on("requestfailed", capture.on_request_failed)
 
+        section_urls = {}
         try:
             section_urls = crawl(page, capture)
-            write_debug(capture)
             if any(capture.items[n] for n, _ in SECTIONS) or capture.dom_cards:
                 rows = build_rows(page, context, capture, section_urls)
+        except KeyboardInterrupt:
+            print("\n[!] Interrupted; exporting what was collected so far.")
         finally:
+            write_debug(capture)
             browser.close()
 
     seen_api = sorted({url.split("?")[0] for _, _, kind, url, _ in capture.calls if kind != "other"})
     print("[i] API endpoints seen: " + (", ".join(seen_api) if seen_api else "none"))
+    if not capture.calls:
+        print("[!] The page made no JSON calls. Open gnb_debug/home.png: if it is blank or shows "
+              "a block/consent page, the site is not loading for the automated browser.")
 
     if rows:
         print(f"\n[*] Exporting normalized dataset to: {CSV_FILENAME}")

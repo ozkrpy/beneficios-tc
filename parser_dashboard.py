@@ -7,14 +7,13 @@ parser_weekday.py.
    merging the categories they appear under. Different offers from the same
    business are always kept.
 3. Writes master_promotions_cleaned.csv and ONE self-contained HTML dashboard
-   (no external scripts or fonts, works offline).
+   (no external scripts or fonts, works offline) with ES/EN toggle (default: ES).
 
 Usage:  python parser_dashboard.py
 Needs promo_common.py in the same folder (it owns the column list).
 """
 import csv
 import glob
-import html
 import json
 import os
 import re
@@ -175,10 +174,13 @@ def render_dashboard(records, source_count):
     payload = json.dumps([dashboard_record(r) for r in records], ensure_ascii=False)
     payload = payload.replace("</", "<\\/")  # a snippet can never close the <script> tag
 
+    generated_json = json.dumps(datetime.now().strftime("%Y-%m-%d %H:%M"), ensure_ascii=False)
+    generated_json = generated_json.replace("</", "<\\/")
+
     page = HTML_TEMPLATE
     for placeholder, value in {
         "__DATA_JSON__": payload,
-        "__GENERATED__": html.escape(datetime.now().strftime("%Y-%m-%d %H:%M")),
+        "__GENERATED_JSON__": generated_json,
         "__PAGE_SIZE__": str(PAGE_SIZE),
         "__SOURCE_COUNT__": str(source_count),
     }.items():
@@ -262,11 +264,11 @@ def main():
 # --- Dashboard template ------------------------------------------------------
 # Plain (non f-string) template with __PLACEHOLDERS__. Self-contained: no CDN.
 HTML_TEMPLATE = r"""<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Promotions Dashboard</title>
+<title id="pageTitle">Panel de Promociones</title>
 <style>
   :root {
     --bg:#f5f6f8; --card:#fff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
@@ -278,7 +280,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   body { margin:0; background:var(--bg); color:var(--text);
          font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   .wrap { max-width:1280px; margin:0 auto; padding:32px 20px 64px; }
-  header.top { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:flex-end; margin-bottom:20px; }
+  header.top { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+  .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .lang-switch { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--card); }
+  .lang-switch button { border:0; background:transparent; padding:6px 12px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; color:#374151; }
+  .lang-switch button + button { border-left:1px solid var(--line); }
+  .lang-switch button.active { background:var(--ink); color:#fff; }
   h1 { margin:0; font-size:30px; letter-spacing:-.02em; }
   .sub { color:var(--muted); margin:4px 0 0; font-size:13px; }
   .kpis { display:flex; flex-wrap:wrap; gap:10px; }
@@ -302,7 +309,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .tab.active .n { background:rgba(255,255,255,.2); color:#fff; }
   .tab .today { font-size:10px; text-transform:uppercase; margin-left:6px; opacity:.7; }
   .filters { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:10px; }
-  @media (max-width:820px) { .filters { grid-template-columns:1fr 1fr; } }
+  @media (max-width:820px) { .filters { grid-template-columns:1fr 1fr; } .header-right { align-items:flex-start; } }
   input[type=search], select { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font:inherit; background:#fff; }
   input[type=search]:focus, select:focus { outline:2px solid var(--accent); border-color:transparent; }
   .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:12px; font-size:13px; }
@@ -361,14 +368,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Promotions Dashboard</h1>
-      <p class="sub">Generated __GENERATED__ &middot; __SOURCE_COUNT__ institutions &middot; today is <b id="todayName"></b></p>
+      <h1 id="h1Title">Panel de Promociones</h1>
+      <p class="sub" id="subLine"></p>
     </div>
-    <div class="kpis" id="kpis"></div>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="es" class="active">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
   </header>
 
   <details class="panel" open>
-    <summary>Overview: offers per institution and day</summary>
+    <summary id="matrixSummary">Resumen: ofertas por institución y día</summary>
     <div style="overflow-x:auto"><table class="matrix" id="matrix"></table></div>
   </details>
 
@@ -376,55 +389,156 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <div class="panel">
     <div class="filters">
-      <input type="search" id="q" placeholder="Search business, category or text…">
-      <select id="inst"><option value="">All institutions</option></select>
-      <select id="cat"><option value="">All categories</option></select>
+      <input type="search" id="q" placeholder="Buscar comercio, categoría o texto…">
+      <select id="inst"><option value="">Todas las instituciones</option></select>
+      <select id="cat"><option value="">Todas las categorías</option></select>
       <select id="sort">
-        <option value="relevance">Sort: best match</option>
-        <option value="discount">Highest discount</option>
-        <option value="cuotas">Most installments</option>
-        <option value="expiring">Ending soon</option>
-        <option value="name">Name A–Z</option>
+        <option value="relevance">Ordenar: mejor coincidencia</option>
+        <option value="discount">Mayor descuento</option>
+        <option value="cuotas">Más cuotas</option>
+        <option value="expiring">Termina pronto</option>
+        <option value="name">Nombre A–Z</option>
       </select>
     </div>
     <div class="row">
-      <span class="seg" id="mode" title="Which offers count as available on the selected day">
-        <button data-mode="0" class="active">Only this day</button>
-        <button data-mode="1">+ every-day offers</button>
-        <button data-mode="2">+ no day stated</button>
+      <span class="seg" id="mode">
+        <button data-mode="0" class="active">Solo este día</button>
+        <button data-mode="1">+ todos los días</button>
+        <button data-mode="2">+ sin día indicado</button>
       </span>
       <span id="types"></span>
-      <label class="check"><input type="checkbox" id="expired"> Show expired / not started</label>
+      <label class="check"><input type="checkbox" id="expired"> <span id="expiredLabel">Mostrar vencidas o futuras</span></label>
       <span class="count" id="count"></span>
     </div>
   </div>
 
   <div class="grid" id="cards"></div>
-  <div class="empty" id="empty" hidden>No promotions match these filters.<br>Try “+ every-day offers” or clear the search.</div>
+  <div class="empty" id="empty" hidden>No hay promociones que coincidan con estos filtros.<br>Prueba “+ todos los días” o limpia la búsqueda.</div>
   <div class="more" id="moreWrap" hidden><button id="more"></button></div>
 
-  <p class="note">Days are inferred from the offer text; the matched phrase is shown on each card. Offers with no day stated are probably valid every day. Dates come from the text and may be missing.</p>
+  <p class="note" id="footerNote">Los días se infieren del texto de la oferta; la frase detectada se muestra en cada tarjeta. Las ofertas sin día indicado probablemente apliquen todos los días. Las fechas provienen del texto y pueden faltar.</p>
 </div>
 
 <script id="promo-data" type="application/json">__DATA_JSON__</script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const PAGE_SIZE = __PAGE_SIZE__;
+  const SOURCE_COUNT = __SOURCE_COUNT__;
+  const GENERATED = __GENERATED_JSON__;
   const DATA = JSON.parse(document.getElementById('promo-data').textContent);
-  const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  const SHORT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const ALL = 7;
-  const ORD = {first:'1st', second:'2nd', third:'3rd', fourth:'4th', last:'last'};
   const PALETTE = ['#4f46e5','#0f766e','#b45309','#be123c','#0369a1','#6d28d9','#15803d','#c2410c'];
+
+  const I18N = {
+    es: {
+      pageTitle: 'Panel de Promociones',
+      h1: 'Panel de Promociones',
+      sub: (gen, count, today) => `Generado ${gen} &middot; ${count} instituciones &middot; hoy es <b>${today}</b>`,
+      days: ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],
+      short: ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
+      ord: {first:'1.º', second:'2.º', third:'3.º', fourth:'4.º', last:'último'},
+      locale: 'es-PY',
+      matrixSummary: 'Resumen: ofertas por institución y día',
+      matrixInst: 'Institución',
+      matrixNoDay: 'Sin día',
+      allOffers: 'Todas las ofertas',
+      todayBadge: 'hoy',
+      searchPlaceholder: 'Buscar comercio, categoría o texto…',
+      allInsts: 'Todas las instituciones',
+      allCats: 'Todas las categorías',
+      sortOptions: {
+        relevance: 'Ordenar: mejor coincidencia',
+        discount: 'Mayor descuento',
+        cuotas: 'Más cuotas',
+        expiring: 'Termina pronto',
+        name: 'Nombre A–Z'
+      },
+      modeTitles: ['Qué ofertas cuentan como disponibles en el día seleccionado', 'Incluir ofertas válidas todos los días', 'Incluir ofertas sin día indicado'],
+      modes: ['Solo este día', '+ todos los días', '+ sin día indicado'],
+      expiredLabel: 'Mostrar vencidas o futuras',
+      emptyHtml: 'No hay promociones que coincidan con estos filtros.<br>Prueba “+ todos los días” o limpia la búsqueda.',
+      note: 'Los días se infieren del texto de la oferta; la frase detectada se muestra en cada tarjeta. Las ofertas sin día indicado probablemente apliquen todos los días. Las fechas provienen del texto y pueden faltar.',
+      kpis: ['ofertas activas', 'especiales hoy', 'vencen en 7 días', 'instituciones'],
+      offSuffix: 'dto.',
+      cuotasSuffix: 'cuotas',
+      noText: 'Sin texto extraído',
+      fullText: 'Texto completo',
+      termsLabel: 'Términos:',
+      sourceLink: 'Ver fuente →',
+      textIssue: '⚠ error de texto',
+      flagOnly: (list, rec) => `Solo ${list}${rec}`,
+      flagExtra: (list, rec) => `Extra el ${list}${rec}`,
+      flagDates: (list) => `Fechas puntuales · ${list}`,
+      flagEvery: (missingList) => `Todos los días${missingList ? ' excepto ' + missingList : ''}`,
+      flagNone: 'Sin día indicado',
+      monthOf: 'del mes',
+      expiredOn: (d) => `Venció el ${d}`,
+      startsOn: (d) => `Inicia el ${d}`,
+      endsIn: (n) => `Termina en ${n} ${n === 1 ? 'día' : 'días'}`,
+      untilOn: (d) => `Hasta el ${d}`,
+      noEndDate: 'Sin fecha de fin',
+      showMore: (n, rem) => `Mostrar ${n} más (${rem} restantes)`,
+      shownCount: (vis, tot) => `${vis} de ${tot} mostradas`
+    },
+    en: {
+      pageTitle: 'Promotions Dashboard',
+      h1: 'Promotions Dashboard',
+      sub: (gen, count, today) => `Generated ${gen} &middot; ${count} institutions &middot; today is <b>${today}</b>`,
+      days: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+      short: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      ord: {first:'1st', second:'2nd', third:'3rd', fourth:'4th', last:'last'},
+      locale: 'en-GB',
+      matrixSummary: 'Overview: offers per institution and day',
+      matrixInst: 'Institution',
+      matrixNoDay: 'No day',
+      allOffers: 'All offers',
+      todayBadge: 'today',
+      searchPlaceholder: 'Search business, category or text…',
+      allInsts: 'All institutions',
+      allCats: 'All categories',
+      sortOptions: {
+        relevance: 'Sort: best match',
+        discount: 'Highest discount',
+        cuotas: 'Most installments',
+        expiring: 'Ending soon',
+        name: 'Name A–Z'
+      },
+      modeTitles: ['Which offers count as available on the selected day', 'Include offers valid every day', 'Include offers with no day stated'],
+      modes: ['Only this day', '+ every-day offers', '+ no day stated'],
+      expiredLabel: 'Show expired / not started',
+      emptyHtml: 'No promotions match these filters.<br>Try “+ every-day offers” or clear the search.',
+      note: 'Days are inferred from the offer text; the matched phrase is shown on each card. Offers with no day stated are probably valid every day. Dates come from the text and may be missing.',
+      kpis: ['active offers', 'special today', 'ending within 7 days', 'institutions'],
+      offSuffix: 'off',
+      cuotasSuffix: 'cuotas',
+      noText: 'No text extracted',
+      fullText: 'Full text',
+      termsLabel: 'Terms:',
+      sourceLink: 'Source →',
+      textIssue: '⚠ text issue',
+      flagOnly: (list, rec) => `Only ${list}${rec}`,
+      flagExtra: (list, rec) => `Extra on ${list}${rec}`,
+      flagDates: (list) => `Specific dates · ${list}`,
+      flagEvery: (missingList) => `Every day${missingList ? ' except ' + missingList : ''}`,
+      flagNone: 'No day stated',
+      monthOf: 'of month',
+      expiredOn: (d) => `Expired ${d}`,
+      startsOn: (d) => `Starts ${d}`,
+      endsIn: (n) => `Ends in ${n} day${n === 1 ? '' : 's'}`,
+      untilOn: (d) => `Until ${d}`,
+      noEndDate: 'No end date found',
+      showMore: (n, rem) => `Show ${n} more (${rem} remaining)`,
+      shownCount: (vis, tot) => `${vis} of ${tot} shown`
+    }
+  };
 
   const now = new Date();
   const todayIdx = (now.getDay() + 6) % 7;
   const pad = n => String(n).padStart(2, '0');
   const todayISO = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
   const todayMs = new Date(todayISO + 'T00:00:00').getTime();
-  const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const HL = /(\d{1,3}(?:[.,]\d+)?\s?%)|(\d{1,2}\s+cuotas(?:\s+sin\s+intereses)?)|(reintegro|descuento|ahorro)/gi;
+  const HL = /(\d{1,3}(?:[.,]\d+)?\s?%)|(\d{1,2}\s+(?:cuotas(?:\s+sin\s+intereses)?|installments?))|(reintegro|descuento|ahorro|cashback|discount|savings)/gi;
   const highlight = escaped => escaped.replace(HL, (m, a, b) => `<mark class="${a ? 'm-pct' : b ? 'm-cuo' : 'm-type'}">${m}</mark>`);
   const clip = (t, n) => t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t;
 
@@ -441,27 +555,26 @@ document.addEventListener('DOMContentLoaded', () => {
     r._left = r.vu ? Math.round((new Date(r.vu + 'T00:00:00').getTime() - todayMs) / 86400000) : null;
   });
 
-  const st = {tab: todayIdx, mode: 0, q: '', inst: '', cat: '', types: new Set(), expired: false, sort: 'relevance', shown: PAGE_SIZE};
+  const st = {lang: 'es', tab: todayIdx, mode: 0, q: '', inst: '', cat: '', types: new Set(), expired: false, sort: 'relevance', shown: PAGE_SIZE};
   const $ = id => document.getElementById(id);
-  document.getElementById('todayName').textContent = DAYS[todayIdx];
+  const t = () => I18N[st.lang];
+  const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString(t().locale, {day:'numeric', month:'short', year:'numeric'});
+
   insts.forEach(n => $('inst').insertAdjacentHTML('beforeend', `<option value="${esc(n)}">${esc(n)}</option>`));
   cats.forEach(n => $('cat').insertAdjacentHTML('beforeend', `<option value="${esc(n)}">${esc(n)}</option>`));
-  typeList.forEach(t => $('types').insertAdjacentHTML('beforeend', `<button class="chip" data-type="${esc(t)}">${esc(t)}</button> `));
+  typeList.forEach(tp => $('types').insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-type="${esc(tp)}">${esc(tp)}</button> `));
 
-  // ---- availability logic ----
-  // 'only'  = limited to this day (or the special boost day of a mixed offer)
-  // 'every' = valid every day  | 'none' = no day stated | null = not available
-  function dayClass(r, t) {
+  function dayClass(r, idx) {
     switch (r.sc) {
-      case 'specific': case 'dates': return r.d.includes(t) ? 'only' : null;
-      case 'mixed': return r.sp.includes(t) ? 'only' : (r.d.includes(t) ? 'every' : null);
-      case 'daily': return r.d.includes(t) ? 'every' : null;
+      case 'specific': case 'dates': return r.d.includes(idx) ? 'only' : null;
+      case 'mixed': return r.sp.includes(idx) ? 'only' : (r.d.includes(idx) ? 'every' : null);
+      case 'daily': return r.d.includes(idx) ? 'every' : null;
       default: return 'none';
     }
   }
   const RANK = {only: 0, every: 1, none: 2};
-  function onDay(r, t) { const c = dayClass(r, t); return c !== null && RANK[c] <= st.mode; }
-  const inTab = (r, t) => t === ALL ? true : onDay(r, t);
+  function onDay(r, idx) { const c = dayClass(r, idx); return c !== null && RANK[c] <= st.mode; }
+  const inTab = (r, idx) => idx === ALL ? true : onDay(r, idx);
 
   function passBase(r, ignoreInst) {
     if (!st.expired && r._inactive) return false;
@@ -472,45 +585,77 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   }
 
-  // ---- renderers ----
+  function applyStaticLang() {
+    const tr = t();
+    document.documentElement.lang = st.lang;
+    $('pageTitle').textContent = tr.pageTitle;
+    $('h1Title').textContent = tr.h1;
+    $('subLine').innerHTML = tr.sub(esc(GENERATED), SOURCE_COUNT, `<b>${esc(tr.days[todayIdx])}</b>`);
+    $('matrixSummary').textContent = tr.matrixSummary;
+    $('q').placeholder = tr.searchPlaceholder;
+    $('inst').options[0].textContent = tr.allInsts;
+    $('cat').options[0].textContent = tr.allCats;
+    Array.from($('sort').options).forEach(opt => {
+      if (tr.sortOptions[opt.value]) opt.textContent = tr.sortOptions[opt.value];
+    });
+    document.querySelectorAll('#mode button').forEach((btn, idx) => {
+      btn.textContent = tr.modes[idx];
+      btn.title = tr.modeTitles[idx];
+    });
+    $('expiredLabel').textContent = tr.expiredLabel;
+    $('empty').innerHTML = tr.emptyHtml;
+    $('footerNote').textContent = tr.note;
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === st.lang);
+    });
+  }
+
   function renderKpis() {
+    const tr = t();
     const active = DATA.filter(r => !r._inactive);
     const only = active.filter(r => dayClass(r, todayIdx) === 'only' && r.sc !== 'unspecified').length;
     const soon = active.filter(r => r._left !== null && r._left <= 7).length;
-    const items = [[active.length, 'active offers'], [only, 'special today'], [soon, 'ending within 7 days'], [insts.length, 'institutions']];
-    $('kpis').innerHTML = items.map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+    const items = [[active.length, tr.kpis[0]], [only, tr.kpis[1]], [soon, tr.kpis[2]], [insts.length, tr.kpis[3]]];
+    $('kpis').innerHTML = items.map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
   }
 
   function renderTabs(base) {
+    const tr = t();
     $('tabs').innerHTML = '';
-    for (let t = 0; t <= ALL; t++) {
-      const n = base.filter(r => inTab(r, t)).length;
+    for (let idx = 0; idx <= ALL; idx++) {
+      const n = base.filter(r => inTab(r, idx)).length;
       const b = document.createElement('button');
-      b.className = 'tab' + (t === st.tab ? ' active' : '');
-      b.innerHTML = (t === ALL ? 'All offers' : DAYS[t]) + (t === todayIdx ? '<span class="today">today</span>' : '') + `<span class="n">${n}</span>`;
-      b.addEventListener('click', () => { st.tab = t; st.shown = PAGE_SIZE; renderAll(); });
+      b.type = 'button';
+      b.className = 'tab' + (idx === st.tab ? ' active' : '');
+      b.innerHTML = (idx === ALL ? esc(tr.allOffers) : esc(tr.days[idx])) +
+        (idx === todayIdx ? `<span class="today">${esc(tr.todayBadge)}</span>` : '') +
+        `<span class="n">${n}</span>`;
+      b.addEventListener('click', () => { st.tab = idx; st.shown = PAGE_SIZE; renderAll(); });
       $('tabs').appendChild(b);
     }
   }
 
   function renderMatrix() {
+    const tr = t();
     const base = DATA.filter(r => passBase(r, true));
     const names = [...new Set(base.map(r => r.i))].sort();
     let max = 1;
     const rows = names.map(i => {
       const mine = base.filter(r => r.i === i);
       const counts = [];
-      for (let t = 0; t < 7; t++) counts.push(mine.filter(r => onDay(r, t)).length);
+      for (let idx = 0; idx < 7; idx++) counts.push(mine.filter(r => onDay(r, idx)).length);
       counts.push(mine.filter(r => r.sc === 'unspecified').length);
       max = Math.max(max, ...counts.slice(0, 7));
       return {i, counts};
     });
-    let h = '<thead><tr><th class="left">Institution</th>' + SHORT.map((d, t) => `<th${t === todayIdx ? ' style="color:var(--ink)"' : ''}>${d}</th>`).join('') + '<th>No day</th></tr></thead><tbody>';
+    let h = `<thead><tr><th class="left">${esc(tr.matrixInst)}</th>` +
+      tr.short.map((d, idx) => `<th${idx === todayIdx ? ' style="color:var(--ink)"' : ''}>${esc(d)}</th>`).join('') +
+      `<th>${esc(tr.matrixNoDay)}</th></tr></thead><tbody>`;
     rows.forEach(({i, counts}) => {
       h += `<tr><td class="left">${esc(i)}</td>`;
-      counts.forEach((n, t) => {
-        const bg = t === 7 ? (n ? '#f1f5f9' : 'transparent') : `rgba(79,70,229,${(n / max * 0.55).toFixed(2)})`;
-        h += `<td><div class="cell${n ? '' : ' zero'}" style="background:${bg}" data-i="${esc(i)}" data-t="${t === 7 ? ALL : t}">${n}</div></td>`;
+      counts.forEach((n, idx) => {
+        const bg = idx === 7 ? (n ? '#f1f5f9' : 'transparent') : `rgba(79,70,229,${(n / max * 0.55).toFixed(2)})`;
+        h += `<td><div class="cell${n ? '' : ' zero'}" style="background:${bg}" data-i="${esc(i)}" data-t="${idx === 7 ? ALL : idx}">${n}</div></td>`;
       });
       h += '</tr>';
     });
@@ -521,45 +666,54 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function flag(r) {
-    const list = a => a.map(d => SHORT[d]).join(', ');
-    const rec = r.rc && r.rc !== 'every' && r.rc !== 'dates' ? ' · ' + r.rc.split(';').map(x => ORD[x] || x).join('/') + ' of month' : '';
+    const tr = t();
+    const list = a => a.map(d => tr.short[d]).join(', ');
+    const rec = r.rc && r.rc !== 'every' && r.rc !== 'dates'
+      ? ' · ' + r.rc.split(';').map(x => tr.ord[x] || x).join('/') + ' ' + tr.monthOf
+      : '';
     switch (r.sc) {
-      case 'specific': return `<span class="flag">Only ${list(r.d)}${rec}</span>`;
-      case 'mixed': return `<span class="flag">Extra on ${list(r.sp)}${rec}</span>`;
-      case 'dates': return `<span class="flag dates">Specific dates · ${list(r.d)}</span>`;
+      case 'specific': return `<span class="flag">${esc(tr.flagOnly(list(r.d), rec))}</span>`;
+      case 'mixed': return `<span class="flag">${esc(tr.flagExtra(list(r.sp), rec))}</span>`;
+      case 'dates': return `<span class="flag dates">${esc(tr.flagDates(list(r.d)))}</span>`;
       case 'daily': {
         const missing = [0,1,2,3,4,5,6].filter(d => !r.d.includes(d));
-        return `<span class="flag every">Every day${missing.length ? ' except ' + list(missing) : ''}</span>`;
+        return `<span class="flag every">${esc(tr.flagEvery(missing.length ? list(missing) : ''))}</span>`;
       }
-      default: return '<span class="flag none">No day stated</span>';
+      default: return `<span class="flag none">${esc(tr.flagNone)}</span>`;
     }
   }
 
   function dayPills(r) {
     if (r.sc === 'unspecified') return '';
-    return '<div class="days">' + SHORT.map((d, t) => {
-      const c = dayClass(r, t);
-      return `<span class="dp ${c === 'only' ? 'on' : c === 'every' ? 'soft' : ''}${t === todayIdx ? ' today' : ''}">${d}</span>`;
+    return '<div class="days">' + t().short.map((d, idx) => {
+      const c = dayClass(r, idx);
+      return `<span class="dp ${c === 'only' ? 'on' : c === 'every' ? 'soft' : ''}${idx === todayIdx ? ' today' : ''}">${esc(d)}</span>`;
     }).join('') + '</div>';
   }
 
   function validity(r) {
-    if (r._expired) return `<span class="warn">Expired ${fmtDate(r.vu)}</span>`;
-    if (r._upcoming) return `<span>Starts ${fmtDate(r.vf)}</span>`;
-    if (r.vu && r._left <= 7) return `<span class="soon">Ends in ${r._left} day${r._left === 1 ? '' : 's'}</span>`;
-    if (r.vu) return `<span>Until ${fmtDate(r.vu)}</span>`;
-    return '<span>No end date found</span>';
+    const tr = t();
+    if (r._expired) return `<span class="warn">${esc(tr.expiredOn(fmtDate(r.vu)))}</span>`;
+    if (r._upcoming) return `<span>${esc(tr.startsOn(fmtDate(r.vf)))}</span>`;
+    if (r.vu && r._left <= 7) return `<span class="soon">${esc(tr.endsIn(r._left))}</span>`;
+    if (r.vu) return `<span>${esc(tr.untilOn(fmtDate(r.vu)))}</span>`;
+    return `<span>${esc(tr.noEndDate)}</span>`;
   }
 
   function cardHtml(r) {
-    const big = (r.pc ? `<span class="big">${r.pc}%<small>off</small></span>` : '') +
-                (r.im ? `<span class="big cuotas">${r.im}<small>cuotas</small></span>` : '');
-    const tags = r.bt.map(t => `<span class="tag">${esc(t)}</span>`).join('');
+    const tr = t();
+    const big = (r.pc ? `<span class="big">${r.pc}%<small>${esc(tr.offSuffix)}</small></span>` : '') +
+                (r.im ? `<span class="big cuotas">${r.im}<small>${esc(tr.cuotasSuffix)}</small></span>` : '');
+    const tags = r.bt.map(tp => `<span class="tag">${esc(tp)}</span>`).join('');
     const evidence = r.ev && r.sc !== 'daily' ? `<div class="evidence">📅 ${esc(r.ev)}</div>` : '';
-    const preview = r.o ? `<p class="offer">${highlight(esc(clip(r.o, 260)))}</p>` : '<p class="offer" style="color:#9ca3af">No text extracted</p>';
-    const full = (r.o || r.t) ? `<details class="full"><summary>Full text</summary>${r.o ? `<p>${esc(r.o)}</p>` : ''}${r.t ? `<p><b>Terms:</b> ${esc(r.t)}</p>` : ''}</details>` : '';
-    const link = r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">Source →</a>` : '';
-    const issue = r.ss ? `<span class="issue" title="${esc(r.ss)}">⚠ text issue</span>` : '';
+    const preview = r.o
+      ? `<p class="offer">${highlight(esc(clip(r.o, 260)))}</p>`
+      : `<p class="offer" style="color:#9ca3af">${esc(tr.noText)}</p>`;
+    const full = (r.o || r.t)
+      ? `<details class="full"><summary>${esc(tr.fullText)}</summary>${r.o ? `<p>${esc(r.o)}</p>` : ''}${r.t ? `<p><b>${esc(tr.termsLabel)}</b> ${esc(r.t)}</p>` : ''}</details>`
+      : '';
+    const link = r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(tr.sourceLink)}</a>` : '';
+    const issue = r.ss ? `<span class="issue" title="${esc(r.ss)}">${esc(tr.textIssue)}</span>` : '';
     return `<article class="card${r._inactive ? ' inactive' : ''}" style="--c:${color[r.i]}">
       <div class="head"><span class="inst">${esc(r.i)}</span>${flag(r)}</div>
       <h3>${esc(r.b)}</h3>
@@ -584,17 +738,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderCards(base) {
+    const tr = t();
     const list = base.filter(r => (st.inst ? r.i === st.inst : true) && inTab(r, st.tab)).sort(sorter());
     const visible = list.slice(0, st.shown);
     $('cards').innerHTML = visible.map(cardHtml).join('');
     $('empty').hidden = list.length > 0;
     const remaining = list.length - visible.length;
     $('moreWrap').hidden = remaining <= 0;
-    $('more').textContent = `Show ${Math.min(PAGE_SIZE, remaining)} more (${remaining} remaining)`;
-    $('count').textContent = `${visible.length} of ${list.length} shown`;
+    $('more').textContent = tr.showMore(Math.min(PAGE_SIZE, remaining), remaining);
+    $('count').textContent = tr.shownCount(visible.length, list.length);
   }
 
   function renderAll() {
+    applyStaticLang();
+    renderKpis();
     const base = DATA.filter(r => passBase(r, false));
     renderTabs(base);
     renderMatrix();
@@ -602,6 +759,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ---- events ----
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      st.lang = btn.dataset.lang;
+      renderAll();
+    });
+  });
+
   let timer;
   $('q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => { st.q = e.target.value.trim().toLowerCase(); st.shown = PAGE_SIZE; renderAll(); }, 150); });
   $('inst').addEventListener('change', e => { st.inst = e.target.value; st.shown = PAGE_SIZE; renderAll(); });
@@ -614,12 +778,11 @@ document.addEventListener('DOMContentLoaded', () => {
     b.classList.add('active'); st.mode = Number(b.dataset.mode); st.shown = PAGE_SIZE; renderAll();
   }));
   document.querySelectorAll('#types .chip').forEach(b => b.addEventListener('click', () => {
-    const t = b.dataset.type;
-    st.types.has(t) ? st.types.delete(t) : st.types.add(t);
-    b.classList.toggle('active', st.types.has(t)); st.shown = PAGE_SIZE; renderAll();
+    const tp = b.dataset.type;
+    st.types.has(tp) ? st.types.delete(tp) : st.types.add(tp);
+    b.classList.toggle('active', st.types.has(tp)); st.shown = PAGE_SIZE; renderAll();
   }));
 
-  renderKpis();
   renderAll();
 });
 </script>
